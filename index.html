@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives & ISDA Documentation — Practitioner's Guide 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0e0b;--cream:#faf8f2;--paper:#f2ede0;--gold:#b8830a;--gold-lt:#d4a532;--rust:#a83822;--forest:#1e5038;--forest-lt:#2e7a54;--sky:#1e3d6e;--sky-lt:#2a5699;--plum:#5a3070;--plum-lt:#7a4a96;--border:#cdc0a0;--w:900px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7}
+.toc-wrap{position:fixed;top:0;left:0;bottom:0;width:210px;background:var(--ink);overflow-y:auto;z-index:100;padding:20px 0;scrollbar-width:thin}
+.toc-logo{padding:0 18px 16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.toc-logo-title{font-family:'Playfair Display',serif;color:#faf8f2;font-size:13px;font-weight:700;line-height:1.3}
+.toc-logo-sub{font-size:9px;color:rgba(250,248,242,.35);font-family:'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.toc-ch{display:block;padding:5px 18px;font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);text-decoration:none;margin-top:4px}
+.toc-item{display:block;padding:3px 18px 3px 28px;font-size:10px;color:rgba(250,248,242,.45);text-decoration:none;line-height:1.4}
+.toc-item:hover,.toc-ch:hover{background:rgba(255,255,255,.05);color:rgba(250,248,242,.9)}
+.main{margin-left:210px}
+.cover{min-height:100vh;background:var(--ink);display:grid;place-items:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 25% 85%,rgba(184,131,10,.14),transparent 60%),radial-gradient(ellipse 50% 70% at 75% 15%,rgba(30,80,56,.2),transparent 60%)}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(205,192,160,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(205,192,160,.05) 1px,transparent 1px);background-size:48px 48px}
+.cover-inner{position:relative;z-index:1;max-width:720px}
+.cover-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:30px}
+.cover-title{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,78px);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#faf8f2;margin-bottom:16px}
+.cover-title em{font-style:italic;color:var(--gold-lt)}
+.cover-sub{font-size:16px;color:rgba(250,248,242,.58);font-weight:300;max-width:520px;margin:0 auto 44px}
+.cover-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.cover-rule::before,.cover-rule::after{content:'';display:block;width:44px;height:1px;background:var(--gold);opacity:.4}
+.cover-modules{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(205,192,160,.12);border:1px solid rgba(205,192,160,.12);text-align:left}
+.cm{background:rgba(250,248,242,.03);padding:14px 16px}
+.cm-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold);opacity:.32;line-height:1}
+.cm-label{font-size:10px;color:rgba(250,248,242,.38);margin-top:4px;line-height:1.4}
+.section{max-width:var(--w);margin:0 auto;padding:60px 44px}
+.section+.section{border-top:1px solid var(--border)}
+.section-divider{background:var(--paper);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.cl::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);max-width:80px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.05;margin-bottom:18px;letter-spacing:-.02em}
+h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin:30px 0 10px}
+h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:20px 0 7px;color:var(--sky)}
+p{color:rgba(15,14,11,.78);margin-bottom:14px;max-width:680px}
+.pq{border-left:4px solid var(--gold);padding:15px 22px;margin:24px 0;background:rgba(184,131,10,.05);font-family:'Playfair Display',serif;font-size:17px;font-style:italic;line-height:1.5}
+.cb{border:1px solid;padding:18px 22px;border-radius:2px;margin:18px 0}
+.cb p{max-width:100%;margin-bottom:6px}.cb p:last-child{margin-bottom:0}
+.cb.g{border-color:var(--forest-lt);background:rgba(30,80,56,.05)}
+.cb.b{border-color:var(--sky-lt);background:rgba(30,61,110,.05)}
+.cb.r{border-color:var(--rust);background:rgba(168,56,34,.05)}
+.cb.p{border-color:var(--plum-lt);background:rgba(90,48,112,.05)}
+.cb.o{border-color:var(--gold);background:rgba(184,131,10,.05)}
+.cb-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px;font-weight:500}
+.cb.g .cb-l{color:var(--forest)}.cb.b .cb-l{color:var(--sky)}.cb.r .cb-l{color:var(--rust)}.cb.p .cb-l{color:var(--plum)}.cb.o .cb-l{color:var(--gold)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin:22px 0}
+.pc{background:var(--cream);padding:22px 18px}
+.pc-i{font-size:24px;margin-bottom:8px}
+.pc-n{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.pc-d{font-size:12px;color:rgba(15,14,11,.58);line-height:1.6;margin-bottom:10px}
+.pc-e{font-family:'DM Mono',monospace;font-size:10px;background:var(--paper);padding:7px 11px;border-left:3px solid var(--gold);line-height:1.6}
+.dg{margin:26px 0;border:1px solid var(--border);background:var(--paper);padding:26px}
+.dg-t{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;text-align:center}
+.bc{margin:14px 0}.br{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bl{font-size:10px;font-family:'DM Mono',monospace;width:100px;text-align:right;flex-shrink:0;color:rgba(15,14,11,.52)}
+.bt{flex:1;height:24px;background:rgba(15,14,11,.06);position:relative;overflow:hidden}
+.bf{height:100%;position:absolute;left:0;top:0;display:flex;align-items:center;padding-left:7px;font-size:10px;font-family:'DM Mono',monospace;color:var(--cream);white-space:nowrap;font-weight:500}
+.st{display:flex;gap:1px;background:var(--border);margin:18px 0;flex-wrap:wrap}
+.sn{flex:1;min-width:120px;background:var(--paper);padding:18px 14px;text-align:center}
+.sv{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:4px}
+.sl{font-size:10px;color:rgba(15,14,11,.48);line-height:1.4}
+.py{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px auto;max-width:490px}
+.pyl{padding:11px 22px;text-align:center;font-size:13px;font-weight:600;line-height:1.3;width:100%}
+.pys{font-size:10px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-weight:400;margin-top:2px;opacity:.62}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12px}
+th{background:var(--ink);color:var(--cream);padding:9px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:rgba(15,14,11,.76)}
+tr:nth-child(even) td{background:var(--paper)}
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:18px 0}
+.nc{border:1px solid var(--border);padding:18px;background:var(--cream)}
+.nref{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:5px;font-weight:500}
+.ntitle{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.nbody{font-size:12px;color:rgba(15,14,11,.62);line-height:1.6;margin-bottom:9px}
+.ntags{display:flex;flex-wrap:wrap;gap:4px}
+.nt{font-size:10px;font-family:'DM Mono',monospace;padding:2px 6px;border:1px solid var(--border);color:rgba(15,14,11,.48);background:var(--paper)}
+.nt.d{border-color:var(--forest-lt);color:var(--forest);background:rgba(30,80,56,.04)}
+.nt.b{border-color:var(--rust);color:var(--rust);background:rgba(168,56,34,.04)}
+.nt.x{border-color:var(--gold);color:var(--gold);background:rgba(184,131,10,.04)}
+.tl{padding-left:38px;margin:18px 0;position:relative}
+.tl::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--border))}
+.ti{position:relative;margin-bottom:18px}
+.td{position:absolute;left:-32px;top:3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:var(--cream)}
+.ti.a .td{background:var(--gold)}
+.tyr{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.1em;margin-bottom:2px;text-transform:uppercase}
+.tt{font-size:12px;color:rgba(15,14,11,.7);max-width:540px;line-height:1.6}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin:18px 0}
+.gt{background:var(--cream);padding:14px 17px}
+.gw{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.gd{font-size:11px;color:rgba(15,14,11,.58);line-height:1.55}
+.cl-list{list-style:none;margin:12px 0}
+.cl-list li{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid rgba(205,192,160,.28);font-size:12px;color:rgba(15,14,11,.72)}
+.cl-list li::before{content:'&#8594;';color:var(--gold);font-weight:700;flex-shrink:0;line-height:1.5}
+.an{background:var(--ink);color:var(--cream);padding:26px 30px;margin:26px 0;position:relative}
+.an::before{content:'"';font-family:'Playfair Display',serif;font-size:80px;color:var(--gold);opacity:.14;position:absolute;top:-12px;left:12px;line-height:1}
+.an-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:9px}
+.an p{color:rgba(250,248,242,.8);max-width:100%;position:relative;font-size:14px}
+.pb{border:2px solid var(--border);margin:14px 0}
+.ph{background:var(--ink);color:var(--cream);padding:9px 16px;display:flex;justify-content:space-between;align-items:center}
+.ph-t{font-family:'Playfair Display',serif;font-size:13px;font-weight:700}
+.ph-r{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold-lt);letter-spacing:.14em}
+.pb-b{padding:16px}.pb-b p{max-width:100%}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:16px 0}
+.cc{background:var(--cream);padding:18px}
+.ch{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--border);font-weight:500}
+.ci{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(205,192,160,.2);font-size:12px;line-height:1.5}
+.ci::before{content:'&#10003;';flex-shrink:0}
+.fs{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.fstep{display:grid;grid-template-columns:50px 1fr;gap:0}
+.fn{background:var(--sky);color:var(--cream);font-family:'Playfair Display',serif;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;min-height:60px}
+.fc{padding:11px 16px;border-bottom:1px solid var(--border);background:var(--cream)}
+.fstep:last-child .fc{border-bottom:none}
+.ft{font-weight:600;font-size:13px;margin-bottom:2px}
+.fd{font-size:12px;color:rgba(15,14,11,.58);line-height:1.5}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.ck{border:1px solid var(--border);padding:16px;background:var(--paper)}
+.ck-t{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ck-n{font-weight:700;font-size:13px;margin-bottom:5px}
+.ck-d{font-size:12px;color:rgba(15,14,11,.58);line-height:1.6}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--border);margin:16px 0}
+.rc{background:var(--cream);padding:14px}
+.rn{font-weight:600;font-size:12px;margin-bottom:5px;color:var(--sky)}
+.ri{font-size:11px;color:rgba(15,14,11,.58);line-height:1.6}
+footer{background:var(--ink);color:rgba(250,248,242,.38);text-align:center;padding:32px;font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;line-height:2}
+footer strong{color:var(--gold-lt)}
+strong{font-weight:600}
+@media(max-width:760px){.toc-wrap{display:none}.main{margin-left:0}.section{padding:40px 20px}}
+</style>
+</head>
+<body>
+
+<nav class="toc-wrap">
+<div class="toc-logo"><div class="toc-logo-title">Derivatives &amp; ISDA</div><div class="toc-logo-sub">Practitioner's Guide &middot; 2026</div></div>
+<a class="toc-ch" href="#ch1">01 &middot; Fundamentals</a>
+<a class="toc-item" href="#what">What Are Derivatives?</a>
+<a class="toc-item" href="#products">Product Families</a>
+<a class="toc-ch" href="#ch2">02 &middot; Market Structure</a>
+<a class="toc-item" href="#otc">OTC vs. Exchange</a>
+<a class="toc-item" href="#netting">Netting</a>
+<a class="toc-ch" href="#ch3">03 &middot; ISDA Architecture</a>
+<a class="toc-item" href="#stack">The ISDA Stack</a>
+<a class="toc-item" href="#pillars">Three Pillars</a>
+<a class="toc-item" href="#hierarchy">Hierarchy</a>
+<a class="toc-item" href="#defs">Definitions Booklets</a>
+<a class="toc-ch" href="#ch4">04 &middot; The Schedule</a>
+<a class="toc-item" href="#part1s">Part 1: EoD &amp; ATEs</a>
+<a class="toc-item" href="#ates">Additional Term. Events</a>
+<a class="toc-item" href="#parts25">Parts 2&ndash;5</a>
+<a class="toc-item" href="#elections">Key Elections Table</a>
+<a class="toc-ch" href="#ch5">05 &middot; Collateral / CSAs</a>
+<a class="toc-item" href="#vmim">VM vs. IM</a>
+<a class="toc-item" href="#csatypes">CSA Types</a>
+<a class="toc-item" href="#vmmech">VM Mechanics</a>
+<a class="toc-item" href="#immech">IM Mechanics</a>
+<a class="toc-item" href="#collateral">Eligible Collateral</a>
+<a class="toc-item" href="#regscope">Regulatory Scope</a>
+<a class="toc-ch" href="#ch6">06 &middot; Close-out &amp; Default</a>
+<a class="toc-item" href="#eod">Events of Default</a>
+<a class="toc-item" href="#te">Termination Events</a>
+<a class="toc-item" href="#process">Close-out Process</a>
+<a class="toc-item" href="#coa">Close-out Amount</a>
+<a class="toc-item" href="#notices">Notices</a>
+<a class="toc-ch" href="#ch7">07 &middot; Product Deep Dives</a>
+<a class="toc-item" href="#ir">Interest Rate</a>
+<a class="toc-item" href="#eq">Equity Derivatives</a>
+<a class="toc-item" href="#cds">Credit Derivatives</a>
+<a class="toc-item" href="#fx">FX Derivatives</a>
+<a class="toc-item" href="#digital">Digital Assets</a>
+<a class="toc-ch" href="#ch8">08 &middot; Negotiations</a>
+<a class="toc-item" href="#playbook">Playbook</a>
+<a class="toc-item" href="#entities">Entity Issues</a>
+<a class="toc-ch" href="#ch9">09 &middot; Legal Opinions</a>
+<a class="toc-ch" href="#ch10">10 &middot; Reference</a>
+<a class="toc-item" href="#glossary">Glossary</a>
+<a class="toc-item" href="#regtimeline">Reg Timeline</a>
+</nav>
+<div class="main"><!-- COVER -->
+<div class="cover">
+<div class="cover-grid"></div>
+<div class="cover-inner">
+<div class="cover-badge">Practitioner's Field Guide &middot; ISDA Masterclass &middot; March 2026</div>
+<h1 class="cover-title">Derivatives &amp; ISDA<br><em>Documentation</em></h1>
+<p class="cover-sub">A comprehensive visual reference for lawyers &mdash; from first principles through negotiated provisions, close-out mechanics, and margin documentation.</p>
+<div class="cover-rule">10 Chapters &middot; For Legal Practitioners</div>
+<div class="cover-modules">
+<div class="cm"><div class="cm-num">01</div><div class="cm-label">Fundamentals &amp; Products</div></div>
+<div class="cm"><div class="cm-num">02</div><div class="cm-label">Market Structure</div></div>
+<div class="cm"><div class="cm-num">03</div><div class="cm-label">ISDA Architecture</div></div>
+<div class="cm"><div class="cm-num">04</div><div class="cm-label">The Schedule In Detail</div></div>
+<div class="cm"><div class="cm-num">05</div><div class="cm-label">Collateral &amp; CSAs</div></div>
+<div class="cm"><div class="cm-num">06</div><div class="cm-label">Close-out &amp; Default</div></div>
+<div class="cm"><div class="cm-num">07</div><div class="cm-label">Product Deep Dives</div></div>
+<div class="cm"><div class="cm-num">08</div><div class="cm-label">Negotiation Playbook</div></div>
+<div class="cm"><div class="cm-num">09</div><div class="cm-label">Legal Opinions</div></div>
+</div>
+</div>
+</div>
+<!-- CH1 FUNDAMENTALS -->
+<div id="ch1" class="section">
+<div class="cl">Chapter 01</div>
+<h2 id="what">What Are Derivatives?</h2>
+<p>A <strong>derivative</strong> is a financial contract between two parties whose value depends on &mdash; or "derives from" &mdash; an underlying asset: an interest rate, a stock price, a currency exchange rate, a credit event, or a commodity price. No money is lent; no asset changes hands at inception. The contract creates rights and obligations tied to the future behavior of that underlying.</p>
+<div class="an"><div class="an-l">The Orange Grove Analogy</div><p>You run an orange juice factory. Prices swing unpredictably. You agree with a farmer today: <em>"I'll buy 1,000 bushels at $10/bushel, every month, for two years &mdash; no matter what the market price turns out to be."</em> That contract is a forward derivative. Its value derives from the future price of oranges. You transferred price risk you didn't want to the farmer, who is willing to bear it. Neither party has exchanged anything today except a promise.</p></div>
+<div class="st">
+<div class="sn"><div class="sv">$730T</div><div class="sl">Notional outstanding, global OTC derivatives (mid-2024)</div></div>
+<div class="sn"><div class="sv">$17T</div><div class="sl">Gross market value &mdash; actual replacement cost at risk (2.3% of notional)</div></div>
+<div class="sn"><div class="sv">$579T</div><div class="sl">Interest rate derivatives alone &mdash; the dominant asset class</div></div>
+<div class="sn"><div class="sv">86%</div><div class="sl">Reduction in mark-to-market exposure from close-out netting (mid-2024)</div></div>
+</div>
+<div class="cb o"><div class="cb-l">Key Distinction for Lawyers: Notional vs. At-Risk</div><p>When a client says "we have $100M of derivatives exposure," always ask: notional or mark-to-market? A $100M notional swap may have a current value of only $2M. Close-out netting reduces these numbers further still &mdash; by 86% globally. Regulators, accountants, and counterparties mean very different things when they quote exposure figures. The relevant number for credit risk purposes is mark-to-market, net of netting and collateral.</p></div>
+<h3 id="products">Why Do People Trade Derivatives?</h3>
+<div class="pg">
+<div class="pc"><div class="pc-i">&#128737;</div><div class="pc-n">Hedging</div><div class="pc-d">Transfer away an existing, unwanted risk. The party has real underlying exposure (a loan, a supply contract, a foreign currency receivable) and uses a derivative to offset it.</div><div class="pc-e">US textile manufacturer with floating-rate SOFR loan buys an interest rate cap to limit upside rate risk. Airlines buy commodity swaps to lock jet fuel costs.</div></div>
+<div class="pc"><div class="pc-i">&#127970;</div><div class="pc-n">Market Making</div><div class="pc-d">Dealers sit on both sides of trades, providing liquidity. They earn the bid-offer spread. Without market makers, end users would struggle to find willing counterparties.</div><div class="pc-e">A bank quotes a 5-year swap at 3.50/3.52%. It buys at 3.50 and sells at 3.52, earning 2bp as compensation for providing immediacy.</div></div>
+<div class="pc"><div class="pc-i">&#128200;</div><div class="pc-n">Investment / Speculation</div><div class="pc-d">Taking a view on future prices, rates, or credit quality. Derivatives allow leveraged exposure without deploying full notional in cash.</div><div class="pc-e">A hedge fund believing US rates will fall enters a receive-fixed interest rate swap. If right, the swap gains value without the fund deploying $100M in cash.</div></div>
+<div class="pc"><div class="pc-i">&#9889;</div><div class="pc-n">Arbitrage</div><div class="pc-d">Exploiting price discrepancies between related instruments across markets &mdash; driving prices toward fair value and improving market efficiency.</div><div class="pc-e">Trader exploits a basis mismatch between a CDS spread and the equivalent bond yield, simultaneously buying protection and the bond to lock in a risk-free spread.</div></div>
+</div>
+<h3>Market Size by Asset Class</h3>
+<div class="dg"><div class="dg-t">Notional Outstanding by Asset Class (Mid-2024)</div>
+<div class="bc">
+<div class="br"><div class="bl">Interest Rates</div><div class="bt"><div class="bf" style="width:80%;background:var(--forest)">$578.8T</div></div></div>
+<div class="br"><div class="bl">FX</div><div class="bt"><div class="bf" style="width:18%;background:var(--sky)">$129.9T</div></div></div>
+<div class="br"><div class="bl">Credit</div><div class="bt"><div class="bf" style="width:1.3%;background:var(--rust)">$9.2T</div></div></div>
+<div class="br"><div class="bl">Equity</div><div class="bt"><div class="bf" style="width:1.2%;background:var(--plum)">$8.7T</div></div></div>
+<div class="br"><div class="bl">Commodities</div><div class="bt"><div class="bf" style="width:0.4%;background:var(--gold)">$2.7T</div></div></div>
+</div>
+<p style="font-size:11px;color:rgba(15,14,11,.42);text-align:center;max-width:100%;margin-top:8px">Interest rates dominate because literally everyone &mdash; every company, every bank, every person with a loan &mdash; faces interest rate risk in some form.</p>
+</div>
+</div>
+<!-- CH2 MARKET STRUCTURE -->
+<div id="ch2" class="section section-divider">
+<div class="cl">Chapter 02</div>
+<h2 id="otc">Market Structure: OTC, Exchange &amp; Clearing</h2>
+<div class="dg"><div class="dg-t">Two Trading Universes</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin-bottom:10px">OTC &mdash; Over the Counter</div>
+<div style="display:flex;flex-direction:column;gap:5px;align-items:center">
+<div style="padding:11px 16px;border:2px solid var(--forest);background:rgba(30,80,56,.07);text-align:center;font-size:12px;font-weight:600;width:100%;color:var(--forest)">Party A (Corporate)</div>
+<div style="font-size:14px;color:rgba(15,14,11,.2)">&#8597;</div>
+<div style="font-size:10px;font-family:'DM Mono',monospace;text-align:center;color:rgba(15,14,11,.4);padding:4px 11px;background:rgba(205,192,160,.2);border:1px solid var(--border)">ISDA Master Agreement<br>Negotiated bilaterally</div>
+<div style="font-size:14px;color:rgba(15,14,11,.2)">&#8597;</div>
+<div style="padding:11px 16px;border:2px solid var(--forest);background:rgba(30,80,56,.07);text-align:center;font-size:12px;font-weight:600;width:100%;color:var(--forest)">Party B (Dealer Bank)</div>
+</div>
+<ul class="cl-list" style="margin-top:12px">
+<li>Fully customizable terms, notional, dates</li>
+<li>Governed by ISDA Master Agreement + Schedule</li>
+<li>Counterparty credit risk (mitigated by CSA)</li>
+<li>High flexibility for exotic/complex structures</li>
+</ul>
+</div>
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:10px">Exchange-Traded / Cleared</div>
+<div style="display:flex;flex-direction:column;gap:3px;align-items:center">
+<div style="padding:9px 14px;border:2px solid var(--sky);background:rgba(30,61,110,.07);text-align:center;font-size:12px;font-weight:600;width:100%;color:var(--sky)">Party A</div>
+<div style="font-size:12px;color:rgba(15,14,11,.2)">&#8597;</div>
+<div style="padding:7px 11px;border:1px solid var(--border);background:rgba(205,192,160,.15);text-align:center;font-size:11px;width:100%">Clearing Member / FCM</div>
+<div style="font-size:12px;color:rgba(15,14,11,.2)">&#8597;</div>
+<div style="padding:11px 14px;border:2px solid var(--gold);background:rgba(184,131,10,.1);text-align:center;font-size:12px;font-weight:700;width:100%;color:var(--gold)">CLEARING HOUSE (CCP)<br><span style="font-size:10px;font-weight:400;font-family:'DM Mono',monospace">Counterparty to both sides</span></div>
+<div style="font-size:12px;color:rgba(15,14,11,.2)">&#8597;</div>
+<div style="padding:9px 14px;border:2px solid var(--sky);background:rgba(30,61,110,.07);text-align:center;font-size:12px;font-weight:600;width:100%;color:var(--sky)">Party B</div>
+</div>
+<ul class="cl-list" style="margin-top:12px">
+<li>Standardized contract terms only</li>
+<li>CCP as counterparty &mdash; near-elimination of credit risk</li>
+<li>Initial + variation margin posted to CCP daily</li>
+<li>Capital relief for banks under Basel rules</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cb b"><div class="cb-l">How Clearing Works: The Novation Step</div><p>When two parties agree on a cleared trade, the original "alpha trade" exists for only seconds. It is immediately <strong>novated</strong> to the clearing house &mdash; the CCP inserts itself as buyer to every seller and seller to every buyer. From that moment, neither party faces each other's credit risk. The clearing member (FCM) guarantees the customer's obligations to the CCP and collects margin from the customer to protect itself.</p></div>
+<h3 id="netting">Netting: The Legal Foundation That Makes It All Work</h3>
+<p>Without legally enforceable netting, the $730T notional market would require trillions in daily payments and would be operationally impossible. Two types of netting matter:</p>
+<div class="pg">
+<div class="pc"><div class="pc-i">&#128197;</div><div class="pc-n">Payment Netting</div><div class="pc-d">On any payment date, amounts due in the same currency under the same transaction &mdash; or across multiple transactions if MTPN is elected &mdash; are netted to a single payment. Eliminates "daylight exposure" risk.</div><div class="pc-e">Section 2(c) ISDA. Multiple Transaction Payment Netting (MTPN) is elective. Operationally complex &mdash; confirm operational capability before electing.</div></div>
+<div class="pc"><div class="pc-i">&#128279;</div><div class="pc-n">Close-out Netting</div><div class="pc-d">On default, ALL transactions are terminated simultaneously and their values netted to a single sum owed by one party to the other. No cherry-picking of favorable trades by the defaulting party's trustee.</div><div class="pc-e">Sections 5 and 6 ISDA. Requires ISDA netting opinions in each relevant jurisdiction confirming enforceability, especially in insolvency proceedings.</div></div>
+</div>
+<div class="dg"><div class="dg-t">Close-out Netting: The Cherry-Picking Problem Solved</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--rust);margin-bottom:8px">Without Netting &mdash; Trustee Cherry-Picks</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(168,56,34,.06);border:1px solid rgba(168,56,34,.2);font-size:12px">Swap 1 (favors non-defaulter)<span style="font-family:'DM Mono',monospace">+$5M</span></div>
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(168,56,34,.06);border:1px solid rgba(168,56,34,.2);font-size:12px">Swap 2 (favors non-defaulter)<span style="font-family:'DM Mono',monospace">+$7M</span></div>
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(30,80,56,.06);border:1px solid rgba(30,80,56,.2);font-size:12px">Swap 3 (favors defaulter)<span style="font-family:'DM Mono',monospace">&minus;$10M</span></div>
+<div style="padding:9px;background:var(--rust);color:var(--cream);font-size:12px;font-weight:600;margin-top:5px">Trustee demands $10M; refuses to pay $12M owed</div>
+</div>
+</div>
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--forest);margin-bottom:8px">With ISDA Close-out Netting</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(205,192,160,.15);border:1px solid var(--border);font-size:12px">Swap 1<span style="font-family:'DM Mono',monospace">+$5M</span></div>
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(205,192,160,.15);border:1px solid var(--border);font-size:12px">Swap 2<span style="font-family:'DM Mono',monospace">+$7M</span></div>
+<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(205,192,160,.15);border:1px solid var(--border);font-size:12px">Swap 3<span style="font-family:'DM Mono',monospace">&minus;$10M</span></div>
+<div style="display:flex;justify-content:space-between;padding:11px;background:var(--forest);color:var(--cream);font-size:13px;font-weight:700;margin-top:5px">Net: Non-defaulter receives<span style="font-family:'DM Mono',monospace">$2M</span></div>
+</div>
+</div>
+</div>
+</div>
+<h3>Market Participants at a Glance</h3>
+<table>
+<thead><tr><th>Participant</th><th>Role</th><th>Typical Products</th><th>US Regulatory Status</th></tr></thead>
+<tbody>
+<tr><td><strong>Swap Dealers (SDs)</strong></td><td>Market making; principal to trades; earn spread</td><td>All asset classes</td><td>Registered SD with CFTC</td></tr>
+<tr><td><strong>Major Swap Participants</strong></td><td>Large end-users with systemic swap exposure</td><td>Varies</td><td>Registered MSP with CFTC</td></tr>
+<tr><td><strong>Banks / Financial Institutions</strong></td><td>Hedging + dealing; subject to prudential regulation</td><td>Rates, FX, credit</td><td>Prudential Regulator oversight</td></tr>
+<tr><td><strong>Hedge Funds</strong></td><td>Investment, speculation, arbitrage</td><td>All asset classes</td><td>Financial end user</td></tr>
+<tr><td><strong>Corporate Treasuries</strong></td><td>Hedging underlying business risks</td><td>FX, interest rates, commodities</td><td>May qualify as non-financial end user</td></tr>
+<tr><td><strong>Pension / Insurance Funds</strong></td><td>Asset-liability management</td><td>Interest rates, equity</td><td>Financial end user</td></tr>
+<tr><td><strong>FCMs / Clearing Members</strong></td><td>Bridge customers to CCPs; guarantee customer obligations</td><td>Cleared products</td><td>Registered FCM with CFTC</td></tr>
+<tr><td><strong>CCPs (e.g., LCH, CME)</strong></td><td>Central counterparty; trade guarantor; collect margin</td><td>All cleared products</td><td>Registered DCO with CFTC</td></tr>
+</tbody>
+</table>
+</div>
+<!-- CH3 ISDA ARCHITECTURE -->
+<div id="ch3" class="section">
+<div class="cl">Chapter 03</div>
+<h2 id="stack">The ISDA Documentation Architecture</h2>
+<p>Before two institutions can trade OTC derivatives, they need a legal framework governing the relationship. The industry standard is the <strong>ISDA Master Agreement</strong> &mdash; a pre-printed form published by the International Swaps and Derivatives Association, supplemented by bespoke negotiated terms. Understanding how all the documents relate to each other is the starting point for any derivatives lawyer.</p>
+<div class="pq">"The ISDA Master Agreement is not just a contract for one trade &mdash; it is a bilateral credit agreement governing every transaction the parties will ever do together, past and future, under that relationship."</div>
+<h3 id="pillars">The Three Pillars of the ISDA Master Agreement</h3>
+<div class="pg">
+<div class="pc"><div class="pc-i">&#127963;</div><div class="pc-n">Single Agreement</div><div class="pc-d">The Master Agreement, all Confirmations, and the Credit Support Annex together constitute one single agreement. This is foundational to close-out netting's enforceability. Without it, a bankruptcy trustee could argue the contracts are separate and cherry-pick favorable ones.</div><div class="pc-e">Section 1(c): "All Transactions are entered into in reliance on the fact that this Master Agreement and all Confirmations form a single agreement..."</div></div>
+<div class="pc"><div class="pc-i">&#128279;</div><div class="pc-n">Close-out Netting</div><div class="pc-d">On default, ALL transactions are terminated at once and netted to a single payment. No party can demand performance on favorable trades while refusing to pay on unfavorable ones. Netting opinions are required to confirm enforceability in each relevant jurisdiction.</div><div class="pc-e">Sections 5 and 6. The Determining Party values every terminated transaction and calculates a single net close-out amount payable by one party.</div></div>
+<div class="pc"><div class="pc-i">&#9878;</div><div class="pc-n">Flawed Asset / Conditionality</div><div class="pc-d">Section 2(a)(iii): A party's obligation to pay is conditional on the other party not being in default. The non-defaulting party can withhold payment while evaluating its options &mdash; without itself being in breach.</div><div class="pc-e">The "fish or cut bait" issue: how long can the non-defaulting party withhold payment without terminating? Often addressed with a "Condition End Date" carve-out in the Schedule.</div></div>
+</div>
+<h3 id="hierarchy">The Document Hierarchy &mdash; Higher Prevails</h3>
+<p>When documents conflict, a clear supremacy order applies. The higher document in the stack wins. This matters every time you have a bespoke Confirmation term that differs from the Definitions booklet.</p>
+<div class="dg"><div class="dg-t">ISDA Document Hierarchy</div>
+<div class="py">
+<div class="pyl" style="background:rgba(15,14,11,.9);color:var(--cream);font-size:13px">Confirmations<div class="pys" style="color:var(--gold-lt)">Trade-specific terms &middot; Prevail over everything else, including incorporated Definitions</div></div>
+<div class="pyl" style="background:rgba(30,61,110,.12);border:1px solid rgba(30,61,110,.25);color:var(--sky)">Negotiated part of CSA (e.g., Paragraph 13 / 11)<div class="pys">Bespoke collateral elections negotiated by the parties</div></div>
+<div class="pyl" style="background:rgba(205,192,160,.2);border:1px solid var(--border)">Pre-printed CSA / Paragraphs 1&ndash;12<div class="pys">Standard ISDA collateral provisions</div></div>
+<div class="pyl" style="background:rgba(205,192,160,.2);border:1px solid var(--border)">Schedule to the ISDA Master Agreement<div class="pys">Negotiated amendments and elections to the Master Agreement</div></div>
+<div class="pyl" style="background:rgba(205,192,160,.1);border:1px solid rgba(205,192,160,.4)">Pre-printed ISDA Master Agreement (2002 or 1992)<div class="pys">Industry-standard form &mdash; never directly marked up</div></div>
+</div>
+<p style="font-size:11px;color:rgba(15,14,11,.42);text-align:center;max-width:100%;margin-top:8px">Definitions incorporated by reference into Confirmations are overridden by the Confirmation itself if inconsistent.</p>
+</div>
+<h3 id="defs">The Definitions Booklets</h3>
+<p>Confirmations for specific product types incorporate a "Definitions" booklet by reference, which supplies the technical terms and calculations needed for that product. The booklet does the heavy lifting &mdash; you do not need to repeat all the mechanics in each Confirmation.</p>
+<table>
+<thead><tr><th>Definitions Booklet</th><th>Covers</th><th>Current Version</th><th>Key Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>Interest Rate Definitions</strong></td><td>Swaps, OIS, caps/floors, swaptions, inflation</td><td>2021 (replaced 2006 + 91 supplements)</td><td>Hosted digitally on ISDA MyLibrary; machine-readable; Floating Rate Matrix; Settlement Matrix</td></tr>
+<tr><td><strong>Credit Derivatives Definitions</strong></td><td>CDS, credit events, auction settlement</td><td>2014</td><td>Governed by Determinations Committees; DC reform underway 2025&ndash;26</td></tr>
+<tr><td><strong>Equity Derivatives Definitions</strong></td><td>Equity swaps, options, variance swaps</td><td>2002 (Versionable Ed. go-live Oct 2026)</td><td>Versionable Edition allows updating specific provisions; MCA widely used alongside</td></tr>
+<tr><td><strong>FX &amp; Currency Option Definitions</strong></td><td>FX forwards, options, NDF</td><td>1998</td><td>Being updated; digital asset derivatives now covered separately</td></tr>
+<tr><td><strong>Commodity Definitions</strong></td><td>Commodity swaps, options</td><td>2013 (with 2005 predecessor)</td><td>Supplemented by product-specific annexes (gas, power, coal, oil, US emissions)</td></tr>
+<tr><td><strong>Inflation Definitions</strong></td><td>Zero-coupon and year-on-year inflation swaps</td><td>2008</td><td>EU inflation indices rebased 2025&ndash;26 (2015=100 to 2025=100); ISDA market practice note published</td></tr>
+<tr><td><strong>Digital Asset Definitions</strong></td><td>Non-deliverable forwards and options on BTC/ETH</td><td>2024</td><td>Blockchain fork provisions; machine-readable "if/then" structure; price source matrix</td></tr>
+<tr><td><strong>SFT Definitions</strong></td><td>Repo and stock loans under ISDA Master Agreement</td><td>2022</td><td>Cross-product netting between derivatives and SFTs under a single ISDA agreement</td></tr>
+</tbody>
+</table>
+</div>
+<!-- CH4 THE SCHEDULE -->
+<div id="ch4" class="section section-divider">
+<div class="cl">Chapter 04</div>
+<h2>The Schedule: Part by Part</h2>
+<p>The Schedule is where the deal is actually struck. The pre-printed Master Agreement is never marked up &mdash; instead, the Schedule amends, supplements, and tailors it. Every significant credit and legal decision about the ISDA relationship is reflected here. Understanding the Schedule section by section is core derivatives literacy for any lawyer in this space.</p>
+
+<h3 id="part1s">Part 1 &mdash; Termination Provisions</h3>
+<p>Part 1 makes elections and modifications to the Events of Default and Termination Events in Sections 5(a) and 5(b), and specifies Specified Entities for the parties.</p>
+<div class="ng">
+<div class="nc"><div class="nref">&sect; 5(a)(v) &middot; Part 1</div><div class="ntitle">Default Under Specified Transaction</div><div class="nbody">Imports defaults under <em>other derivatives agreements</em> between the parties and their related entities. No threshold applies &mdash; any default triggers this. The scope of "Specified Transaction" is negotiable: should it include repo, prime brokerage, margin lending?</div><div class="ntags"><span class="nt d">Dealer: broad scope</span><span class="nt b">Buy-side: narrow/carve-outs</span><span class="nt x">Key: cure period length</span></div></div>
+<div class="nc"><div class="nref">&sect; 5(a)(vi) &middot; Part 1</div><div class="ntitle">Cross Default</div><div class="nbody">Elective. Imports defaults on <em>borrowed money obligations</em> above a Threshold Amount owed to anyone &mdash; not just the counterparty. Cross-default (breach of covenant) and cross-acceleration (debt actually accelerated) variants exist. A reciprocal provision can be a double-edged sword.</div><div class="ntags"><span class="nt d">Dealer: cross-default preferred</span><span class="nt b">Buy-side: cross-acceleration only</span><span class="nt x">Threshold: fixed $ or % of equity/NAV</span></div></div>
+<div class="nc"><div class="nref">&sect; 5(a)(vi) &middot; Threshold Amount</div><div class="ntitle">How to Express the Threshold</div><div class="nbody">Options: (i) a fixed dollar amount, (ii) a percentage of shareholders' equity, (iii) a percentage of NAV for funds, or (iv) the lesser of any of the foregoing. The choice significantly affects scope and responsiveness to the counterparty's changing financial condition.</div><div class="ntags"><span class="nt x">Fund: % of NAV (monthly)</span><span class="nt x">Corporate: % of equity or fixed $</span><span class="nt x">Bank: fixed $; exclude deposits</span></div></div>
+<div class="nc"><div class="nref">&sect; 5(b)(v) &middot; Part 1</div><div class="ntitle">Credit Event Upon Merger (CEUM)</div><div class="nbody">Elective Termination Event where a merger results in a materially weaker credit. The "materially weaker" standard is notoriously vague. Parties often replace it with a credit rating trigger (e.g., downgrade below BBB&minus;/Baa3). Applies to the surviving entity's creditworthiness vs. the pre-merger party.</div><div class="ntags"><span class="nt x">Replace "materially weaker" with rating test</span><span class="nt d">Dealer: reciprocal or one-sided</span></div></div>
+<div class="nc"><div class="nref">&sect; 6(a) &middot; Part 1</div><div class="ntitle">Automatic Early Termination (AET)</div><div class="nbody">If elected, transactions terminate <em>automatically</em> upon certain insolvency events &mdash; without needing a designation notice. Critical in jurisdictions where a bankruptcy stay might otherwise prevent termination. Check ISDA netting opinions for whether AET is required or advisable.</div><div class="ntags"><span class="nt x">Required in some civil law jurisdictions</span><span class="nt x">Risk: party may not know termination occurred</span><span class="nt x">Consider indemnity for awareness-gap losses</span></div></div>
+<div class="nc"><div class="nref">&sect; 5(a) &middot; Part 1</div><div class="ntitle">Specified Entities</div><div class="nbody">Third-party affiliates (not guarantors) whose default under Specified Transactions, Cross Default, Bankruptcy, or CEUM can trigger an Event of Default or Termination Event. Useful when key affiliates bear the economic risk of the relationship.</div><div class="ntags"><span class="nt x">Who to include: material subsidiaries?</span><span class="nt x">Reciprocal designation expected</span></div></div>
+</div>
+
+<h3 id="ates">Additional Termination Events (ATEs)</h3>
+<p>ATEs expand the standard termination triggers to include bespoke credit, regulatory, or structural events. They are specified in Part 1 of the Schedule (or sometimes in Confirmations) and must identify the "Affected Party" and "Affected Transactions." Unlike Events of Default, ATEs can be asymmetric and can affect only a subset of transactions.</p>
+<div class="cb b"><div class="cb-l">EoD vs. ATE: The Mechanics Differ</div><p>Events of Default trigger bilateral rights; ATEs can be one-sided. ATE close-out uses "Two Affected Parties" payment mechanics (vs. "Second Method" for EoD), giving less favorable interest rates on the resulting payment. Section 2(a)(iii) conditionality does not apply to ATEs. Notice and cure period mechanics also differ. The choice of Event of Default vs. ATE is therefore a substantive commercial decision, not just a label &mdash; get it right at drafting stage.</p></div>
+<table>
+<thead><tr><th>ATE Type</th><th>Trigger</th><th>Common Context</th><th>Key Negotiation Points</th></tr></thead>
+<tbody>
+<tr><td><strong>NAV Decline</strong></td><td>Fund's NAV falls X% vs. prior period</td><td>Dealers vs. hedge funds</td><td>Period (monthly/quarterly), exclude subscriptions/redemptions, trailing period, remediation cascade</td></tr>
+<tr><td><strong>NAV Floor</strong></td><td>Fund's NAV falls below an absolute floor</td><td>Dealers vs. hedge funds</td><td>Floor level, date of measurement, exclude redemptions from definition of NAV</td></tr>
+<tr><td><strong>Credit Rating Downgrade</strong></td><td>Party's long-term rating falls below threshold</td><td>Investment-grade corporates, banks</td><td>Which agency? Which rating scale? Grace period? Cascade of remedies before termination?</td></tr>
+<tr><td><strong>Credit Spread Widening</strong></td><td>CDS spread exceeds X basis points</td><td>Market-observable; harder to dispute</td><td>Reference CDS contract, averaging period, threshold level</td></tr>
+<tr><td><strong>Default Under Credit Agreement</strong></td><td>Borrower defaults on linked loan from dealer or affiliate</td><td>Facility-linked ISDAs (loan + swap)</td><td>Which events? Covenant violations or payment defaults only? Grace period?</td></tr>
+<tr><td><strong>MAC Clause</strong></td><td>Material adverse change in financial condition</td><td>Used cautiously &mdash; highly subjective</td><td>Who determines MAC? Almost always contested in practice</td></tr>
+<tr><td><strong>Keyman / Investment Advisor</strong></td><td>Identified individual leaves; advisor terminated</td><td>Funds managed by key individual</td><td>Grace period, replacement process, successor acceptable to dealer?</td></tr>
+<tr><td><strong>Change of Control</strong></td><td>Third party acquires controlling interest</td><td>Corporate counterparties</td><td>Threshold % for "control"; triggered by agreement or closing?</td></tr>
+</tbody>
+</table>
+
+<h3 id="parts25">Parts 2&ndash;5</h3>
+<div class="pb"><div class="ph"><div class="ph-t">Part 2 &mdash; Tax Representations</div><div class="ph-r">Sections 3(e) and 3(f)</div></div><div class="pb-b"><p>Payer Tax Representations confirm that a party is not required to withhold tax on payments. Payee Tax Representations (e.g., W-8BEN status) may be required to enable the payer to give its representation. Transactions are economically priced on a gross basis; unexpected withholding disrupts the economics. If withholding is subsequently required, the allocation of the burden depends on whether it was foreseeable at inception, whether tax forms were delivered, and whether a change in law caused it. Tax representations trigger Tax Event and Tax Event Upon Merger as Termination Events.</p></div></div>
+<div class="pb"><div class="ph"><div class="ph-t">Part 3 &mdash; Documents to be Delivered</div><div class="ph-r">Section 4(a)</div></div><div class="pb-b"><p>Part 3(a) lists tax forms (W-9, W-8BEN, etc.). Part 3(b) lists other documents. Specify: who delivers, what, when, and whether the Section 3(d) accuracy representation applies. Common items: board resolutions authorizing trading, incumbency certificates, constitutional documents, annual/quarterly audited financial statements, fund NAV statements (monthly), and legal opinions. Consider whether delivery of public financial statements may be satisfied by reference to public filings rather than requiring physical delivery.</p></div></div>
+<div class="pb"><div class="ph"><div class="ph-t">Part 4 &mdash; Miscellaneous</div><div class="ph-r">Various Sections</div></div><div class="pb-b">
+<ul class="cl-list">
+<li><strong>Governing Law:</strong> NY law or English law most common. Irish law and French law versions also available (important post-Brexit for EU-facing entities). Any other law requires netting opinion coverage check.</li>
+<li><strong>Calculation Agent:</strong> Typically the dealer. In dealer-dealer ISDAs, often "Joint." Negotiate: who calculates if the CA defaults? Dispute resolution mechanism? Fallback CA appointment?</li>
+<li><strong>Notice Provisions (&sect;12):</strong> Critical for close-out. Notices for Sections 5 and 6 cannot be by email or electronic messaging under the 2002 ISDA &mdash; must be by hand delivery, courier, or fax to the Schedule address. Stale address details caused significant issues during Lehman and COVID. ISDA Notices Hub (launched July 2025) addresses this operationally.</li>
+<li><strong>Multiple Transaction Payment Netting:</strong> Elective under Section 2(c). Avoids "daylight exposure" risk. Operationally complex &mdash; parties need to confirm operational capability before electing.</li>
+<li><strong>Process Agent:</strong> Required if one party is not in the governing law jurisdiction. Must actually exist and be reachable. Confirm appointment before ISDA is signed.</li>
+<li><strong>Set-off (&sect;6(f)):</strong> The 2002 Master Agreement includes a bilateral set-off clause. Often amended. Note: ISDA form is bilateral only (not cross-affiliate). Query whether acquired claims can be set off. ISDA netting opinions do not cover set-off enforceability.</li>
+<li><strong>Offices / Multibranch:</strong> If a party trades through multiple branches, it must specify. Tax implications of multibranch elections (withholding varies by branch location).</li>
+</ul>
+</div></div>
+<div class="pb"><div class="ph"><div class="ph-t">Part 5 &mdash; Other Provisions</div><div class="ph-r">Bespoke</div></div><div class="pb-b"><p>A catch-all for provisions that do not fit neatly elsewhere. Common items: confidentiality/disclosure restrictions; ERISA representations; "eligible contract participant" (ECP) representations under the Commodity Exchange Act; ISDA Protocol adherence confirmations; non-reliance representations (Section 3(g)); and modifications to Section 2(a)(iii) conditionality. The "fish or cut bait" or "Condition End Date" provision &mdash; limiting how long the non-defaulting party can withhold payment without terminating (commonly 30, 60, or 90 days after notice) &mdash; is specified here when parties agree to include it.</p></div></div>
+
+<h3 id="elections">Key Schedule Elections at a Glance</h3>
+<table>
+<thead><tr><th>Election</th><th>Default If Not Elected</th><th>Common Practice</th><th>Who Benefits</th></tr></thead>
+<tbody>
+<tr><td><strong>Cross Default &mdash; Applicable</strong></td><td>Not applicable</td><td>Applicable to both parties above threshold</td><td>Both (early warning protection)</td></tr>
+<tr><td><strong>Cross-Accel vs. Cross-Default</strong></td><td>Cross-default (broader)</td><td>Cross-acceleration (narrower)</td><td>Obligor / buy-side</td></tr>
+<tr><td><strong>Credit Event Upon Merger</strong></td><td>Not applicable</td><td>Applicable with rating-based trigger</td><td>Party with better credit</td></tr>
+<tr><td><strong>Automatic Early Termination</strong></td><td>Not applicable</td><td>Applicable in civil law jurisdictions only</td><td>Non-defaulting party (in certain jurisdictions)</td></tr>
+<tr><td><strong>Multiple Transaction Payment Netting</strong></td><td>Not applicable</td><td>Applicable for FX / currency options</td><td>Both (reduces settlement risk)</td></tr>
+<tr><td><strong>Termination Currency</strong></td><td>USD (NY law); EUR (English law)</td><td>Often negotiated; USD even under English law</td><td>Non-defaulting party (avoids FX conversion risk)</td></tr>
+<tr><td><strong>Condition End Date (&sect;2(a)(iii))</strong></td><td>No limit on withholding payment</td><td>30/60/90 days after notice (buy-side push)</td><td>Defaulting party (forces resolution)</td></tr>
+<tr><td><strong>Section 6(f) Set-off</strong></td><td>Included in 2002 ISDA</td><td>Often modified or expanded; consult insolvency counsel</td><td>Non-defaulting party</td></tr>
+</tbody>
+</table>
+</div>
+<!-- CH5 COLLATERAL -->
+<div id="ch5" class="section">
+<div class="cl">Chapter 05</div>
+<h2>Collateral &amp; Margin: The CSA in Detail</h2>
+<p>The Credit Support Annex (CSA) is the collateral agreement attached to the ISDA Master Agreement. It specifies which party posts collateral, how much, in what form, when, and under what conditions it must be returned. Post-2008 regulation mandates collateral exchange for most OTC derivatives. Understanding which CSA version applies &mdash; and why &mdash; is essential for any lawyer in this space.</p>
+
+<h3 id="vmim">Variation Margin vs. Initial Margin</h3>
+<div class="pg">
+<div class="pc"><div class="pc-i">&#128202;</div><div class="pc-n">Variation Margin (VM)</div><div class="pc-d">Daily mark-to-market settlement. If the trade moves against you today, you pay VM. If it moves in your favor, you receive VM. Effectively daily cash settlement of changes in trade value. Can be rehypothecated by the recipient.</div><div class="pc-e">US/EU regulatory threshold: zero (no uncollateralized exposure permitted). Minimum Transfer Amount: $500K / &euro;500K combined across all margin arrangements.</div></div>
+<div class="pc"><div class="pc-i">&#128272;</div><div class="pc-n">Initial Margin (IM)</div><div class="pc-d">Posted upfront, held by an independent third-party custodian (not the counterparty). Covers potential future exposure between the last VM call and the time to close out on default. Both parties post simultaneously &mdash; cannot be netted. Cannot be rehypothecated.</div><div class="pc-e">US/EU threshold: $50M before IM documentation is required. ISDA SIMM model (or regulatory grid) used to calculate. Must be segregated under an Account Control Agreement.</div></div>
+</div>
+<div class="cb r"><div class="cb-l">The IM Segregation Requirement &mdash; A Lawyer's Key Issue</div><p>Under uncleared margin rules, IM must be held by an independent, unaffiliated third-party custodian under an Account Control Agreement (ACA). The collecting party's creditors cannot reach it in insolvency. This creates a tripartite relationship between pledgor, secured party, and custodian &mdash; all of which must be documented carefully. The ACA must prevent rehypothecation and must be enforceable in bankruptcy in all relevant jurisdictions. The question "can the pledgor get its IM back if the secured party goes insolvent?" is addressed by the collateral taker insolvency opinion.</p></div>
+
+<h3 id="csatypes">Which CSA? The Full Landscape</h3>
+<div class="cg">
+<div class="ck"><div class="ck-t">Pre-Regulatory / Legacy</div><div class="ck-n">1994 NY Law CSA / 1995 English Law CSA</div><div class="ck-d">Original bilateral collateral documents. Used for negotiated (non-regulatory) initial margin and VM equivalents. Still widely used for legacy trades. Security interest (NY) or title transfer (English law). Allows negotiated "Independent Amounts" (IA). Permits rehypothecation of VM. Subject to bespoke negotiation of eligible collateral and haircuts.</div></div>
+<div class="ck"><div class="ck-t">Regulatory VM (Post-2016)</div><div class="ck-n">2016 CSA for VM (NY Law / English Law)</div><div class="ck-d">Specifically designed to comply with post-2008 uncleared margin rules for variation margin. No Independent Amount concept. Zero threshold by default. 8% FX haircut on non-cash VM in non-matching currency. Available in NY, English, Japanese, French, and Irish law versions. Paragraph 11 "IA Provisions Amendment" used when parties need to include both regulatory VM and non-regulatory IA in the same CSA.</div></div>
+<div class="ck"><div class="ck-t">Regulatory IM &mdash; Phase 1&ndash;4</div><div class="ck-n">2016 Phase One CSA for IM (NY/English Law)</div><div class="ck-d">Used by the largest dealers and financial institutions in early IM implementation phases. Two-way posting; full segregation requirement. ISDA SIMM or regulatory grid calculation. Still in use by large Phase 1&ndash;4 entities. Now largely superseded by 2018 CSA for new relationships.</div></div>
+<div class="ck"><div class="ck-t">Regulatory IM &mdash; Broader Market</div><div class="ck-n">2018 CSA for IM (NY Law) / 2018 CSD (English Law)</div><div class="ck-d">The market standard for most Phase 5/6 buy-side entities. Multi-regime capable: handles CFTC, Prudential Regulator, EMIR, and other regimes simultaneously with "Strictest Of" provisions. Three margin flow approaches for combining Reg IM with legacy Non-Reg IA (Distinct, Allocated, or Greater Of). Requires Account Control Agreement with third-party custodian.</div></div>
+<div class="ck"><div class="ck-t">Modular IM (2019)</div><div class="ck-n">2019 CTA + Security Agreement</div><div class="ck-d">Splits the 2018 CSA into two components: (i) the Collateral Transfer Agreement (CTA) sets out collateral mechanics, and (ii) the Security Agreement establishes the security interest. Allows parties to align the SA's governing law with the location of the pledged assets (e.g., Luxembourg law SA for assets held in Luxembourg). Available in NY, English, Irish, Luxembourg, Belgian, French, Korean, and Hong Kong law versions.</div></div>
+<div class="ck"><div class="ck-t">SEC IM (Security-Based Swaps)</div><div class="ck-n">SEC IM Bolt-On Supplements</div><div class="ck-d">SEC has separate IM rules for security-based swaps. Key differences: dealers must collect but are not required to post; omnibus or no-segregation options exist for non-SBSD counterparties; SIMM may not be permissible for broker-dealer SBSDs. Bolt-on supplements are added to existing ISDA IM or VM CSAs to layer on SEC compliance requirements.</div></div>
+</div>
+
+<h3 id="vmmech">VM CSA Mechanics: The Key Paragraphs</h3>
+<table>
+<thead><tr><th>Paragraph</th><th>Topic</th><th>Key Points &amp; Negotiation Issues</th></tr></thead>
+<tbody>
+<tr><td><strong>1(a)</strong></td><td>Covered Transactions</td><td>All Transactions, or only those entered on/after a date? Regulatory vs. non-regulatory scope? Covered Transactions are excluded from calculations under any other CSA between the parties.</td></tr>
+<tr><td><strong>2</strong></td><td>Delivery &amp; Return Amounts</td><td>Delivery Amount = Transferee Exposure minus collateral held. Return Amount = collateral held minus Transferee Exposure. No Independent Amount under the regulatory VM CSA (use Paragraph 11 IA Amendment if needed).</td></tr>
+<tr><td><strong>3</strong></td><td>Exposure</td><td>Mid-market close-out value of all Covered Transactions. Determined by the Valuation Agent (usually the dealer). Positive = you're in the money; negative = you're out of the money.</td></tr>
+<tr><td><strong>5</strong></td><td>Transfer Timing</td><td>US: same-day settlement required (T+0). EU: T+1 permitted. Notification Time (typically 1pm local time) determines whether a demand is settled same day or next Local Business Day.</td></tr>
+<tr><td><strong>6</strong></td><td>Calculations &amp; Disputes</td><td>Valuation Agent calculates daily. Other party has right to dispute. Dispute resolution: undisputed amount transferred; disputed amount subject to consultation then quotation process (1pm London time deadline).</td></tr>
+<tr><td><strong>11/13</strong></td><td>Elections (NY/English Law)</td><td>The "negotiated" part. Sets eligible collateral and Valuation Percentages (haircuts), Minimum Transfer Amount, Base Currency, Interest Rate (VM), FX Haircut, and IA Provisions Amendment if used.</td></tr>
+</tbody>
+</table>
+
+<h3 id="immech">IM CSA &mdash; The Three Margin Approaches</h3>
+<p>When parties have both regulatory IM obligations (under the 2018 CSA) and legacy non-regulatory independent amount obligations (under an old CSA), they must choose how to combine them. This is one of the most practically important negotiation points in IM documentation.</p>
+<div class="dg"><div class="dg-t">Three Approaches to Combining Reg IM and Non-Reg IA</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+<div style="border:1px solid var(--border);padding:16px;background:var(--cream)">
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--forest);margin-bottom:7px">1 &mdash; Distinct Margin Flow</div>
+<div style="font-size:12px;color:rgba(15,14,11,.62);line-height:1.6;margin-bottom:10px">Two completely separate flows: Reg IM posted under 2018 CSA; Non-Reg IA continues under legacy CSA. Largest total posting. Most documentation complexity.</div>
+<div style="background:var(--paper);padding:9px;font-family:'DM Mono',monospace;font-size:11px;border-left:3px solid var(--forest)">Reg IM post (2018 CSA): 40<br>Non-Reg IA (legacy CSA): 100<br><strong>Total: 140</strong></div>
+</div>
+<div style="border:1px solid var(--border);padding:16px;background:var(--cream)">
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--sky);margin-bottom:7px">2 &mdash; Allocated Margin Flow</div>
+<div style="font-size:12px;color:rgba(15,14,11,.62);line-height:1.6;margin-bottom:10px">Reg IM is posted; Non-Reg IA is reduced by the Reg IM amount. More efficient &mdash; eliminates double-posting to the extent Reg IM satisfies IA. Two flows but economically linked.</div>
+<div style="background:var(--paper);padding:9px;font-family:'DM Mono',monospace;font-size:11px;border-left:3px solid var(--sky)">Reg IM (2018 CSA): 40<br>Non-Reg IA: 60 (100&minus;40)<br><strong>Total: 100</strong></div>
+</div>
+<div style="border:1px solid var(--border);padding:16px;background:var(--cream)">
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--gold);margin-bottom:7px">3 &mdash; Greater Of</div>
+<div style="font-size:12px;color:rgba(15,14,11,.62);line-height:1.6;margin-bottom:10px">Single combined flow equal to the greater of Reg IM and Non-Reg IA &mdash; all under 2018 CSA (full regulatory compliance). Simplest operationally: one flow, one document, one custodian.</div>
+<div style="background:var(--paper);padding:9px;font-family:'DM Mono',monospace;font-size:11px;border-left:3px solid var(--gold)">Greater of 40 &amp; 100: 100<br>All under 2018 CSA<br><strong>Total: 100</strong></div>
+</div>
+</div>
+</div>
+
+<h3 id="collateral">Eligible Collateral and Haircuts</h3>
+<table>
+<thead><tr><th>Collateral Type</th><th>US VM</th><th>US IM</th><th>Haircut (Typical)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>Cash &mdash; USD</strong></td><td>&#10003; Eligible</td><td>&#10003; Eligible</td><td>0%</td><td>Gold standard; no valuation uncertainty</td></tr>
+<tr><td><strong>US Treasuries (&lt;1yr)</strong></td><td>&#10003;</td><td>&#10003;</td><td>0.5%</td><td>Most liquid government securities</td></tr>
+<tr><td><strong>US Treasuries (1&ndash;5yr)</strong></td><td>&#10003;</td><td>&#10003;</td><td>2%</td><td></td></tr>
+<tr><td><strong>US Treasuries (10&ndash;20yr)</strong></td><td>&#10003;</td><td>&#10003;</td><td>4%</td><td></td></tr>
+<tr><td><strong>GSE Debt / Agency Securities</strong></td><td>&#10003;</td><td>&#10003;</td><td>1&ndash;4%</td><td>Fannie/Freddie; not bank securities</td></tr>
+<tr><td><strong>Investment Grade Corporate Bonds</strong></td><td>&#10003;</td><td>&#10003;</td><td>8&ndash;15%</td><td>Not issued by counterparty or its affiliates</td></tr>
+<tr><td><strong>Bank Securities</strong></td><td>&#10007; Not Eligible</td><td>&#10007; Not Eligible</td><td>&mdash;</td><td>Wrong-way risk concern; excluded by rule</td></tr>
+<tr><td><strong>Money Market Fund Shares</strong></td><td>&#10003; (restricted)</td><td>&#10003; (restricted)</td><td>Based on WAD of assets</td><td>Must invest only in cash/government debt</td></tr>
+<tr><td><strong>FX Haircut (non-matching currency)</strong></td><td>8% (EU)</td><td>8%</td><td>Additional</td><td>Applied on top of asset haircut if non-cash VM in non-matching currency</td></tr>
+</tbody>
+</table>
+
+<h3 id="regscope">Regulatory Framework: Who Must Exchange Margin?</h3>
+<div class="rg">
+<div class="rc"><div class="rn">US &mdash; Covered Swap Entity</div><div class="ri">Swap Dealers (SDs) and Major Swap Participants (MSPs) under CFTC or Prudential Regulator rules. Must collect AND post IM with financial end users with Material Swaps Exposure (&gt;$8B AANA).</div></div>
+<div class="rc"><div class="rn">US &mdash; Financial End User</div><div class="ri">Broad category: banks, funds, insurance, investment advisers, broker-dealers, benefit plans, securitization vehicles. Rules apply indirectly; must cooperate with dealer's obligations.</div></div>
+<div class="rc"><div class="rn">EU &mdash; Financial Counterparty</div><div class="ri">Investment firms, credit institutions, insurance companies, UCITS, AIFs, IORPs, CCPs, CSDs. Full clearing + margin obligations unless clearing threshold not breached.</div></div>
+<div class="rc"><div class="rn">EU &mdash; NFC+ vs. NFC&minus;</div><div class="ri">Non-Financial Counterparties: above clearing threshold = NFC+ (subject to full margin like FCs). Below = NFC&minus; (limited obligations). Threshold: &euro;1B for credit/equity; &euro;3B for rates/FX/commodities.</div></div>
+<div class="rc"><div class="rn">AANA Measurement</div><div class="ri">US: measure June/July/August of prior year. EU: March/April/May. $8B+ AANA triggers IM compliance. Both parties must independently calculate and may reach different conclusions about whether threshold is met.</div></div>
+<div class="rc"><div class="rn">$50M IM Threshold</div><div class="ri">$50M / &euro;50M bilateral IM threshold. Below threshold: no IM documentation required, but monitor diligently. Documents must be in place before threshold is exceeded. BCBS/IOSCO: act diligently as you approach the threshold.</div></div>
+</div>
+</div>
+<!-- CH6 CLOSE-OUT -->
+<div id="ch6" class="section section-divider">
+<div class="cl">Chapter 06</div>
+<h2>Close-out, Default &amp; Termination</h2>
+
+<h3 id="eod">Section 5(a) &mdash; Events of Default</h3>
+<p>Events of Default are bilateral (either party can be the defaulting party). They give the non-defaulting party the <em>right</em> &mdash; but not the obligation &mdash; to terminate. The non-defaulting party retains discretion on timing, which it may use strategically.</p>
+<table>
+<thead><tr><th>Event of Default</th><th>Section</th><th>Grace Period</th><th>Key Issues</th></tr></thead>
+<tbody>
+<tr><td><strong>Failure to Pay or Deliver</strong></td><td>5(a)(i)</td><td>1 Local Business Day (2002); 3 days for delivery</td><td>Administrative error carve-out? Extend/shorten grace period in Schedule</td></tr>
+<tr><td><strong>Breach of Agreement</strong></td><td>5(a)(ii)</td><td>30 days after notice</td><td>Covers covenants and reps. Repudiation: immediate (no grace)</td></tr>
+<tr><td><strong>Credit Support Default</strong></td><td>5(a)(iii)</td><td>Grace period varies</td><td>Failure to deliver collateral; credit support document termination; guarantor default</td></tr>
+<tr><td><strong>Misrepresentation</strong></td><td>5(a)(iv)</td><td>Immediate</td><td>Applies at execution AND deemed repeated at each Transaction &mdash; consider rep survival carefully</td></tr>
+<tr><td><strong>Default Under Specified Transaction</strong></td><td>5(a)(v)</td><td>No threshold</td><td>Derivatives cross-default. Scope of "Specified Transaction" negotiated in Schedule</td></tr>
+<tr><td><strong>Cross Default</strong></td><td>5(a)(vi)</td><td>Threshold Amount required</td><td>Elective. Applies to "borrowed money." Cross-acceleration vs. cross-default variant critical</td></tr>
+<tr><td><strong>Bankruptcy</strong></td><td>5(a)(vii)</td><td>Dismissal period (typically 15 days, customizable)</td><td>Broadest definition in practice. AET may apply in some jurisdictions. Check safe harbor</td></tr>
+<tr><td><strong>Merger Without Assumption</strong></td><td>5(a)(viii)</td><td>Immediate</td><td>Counterparty merges without surviving entity assuming ISDA obligations</td></tr>
+</tbody>
+</table>
+
+<h3 id="te">Section 5(b) &mdash; Termination Events</h3>
+<p>Termination Events are not a party's "fault" &mdash; they are external disruptions. Close-out mechanics differ from Events of Default: Two Affected Parties calculation, different interest rates, and they can apply to a subset of transactions only.</p>
+<div class="ng">
+<div class="nc"><div class="nref">&sect; 5(b)(i)</div><div class="ntitle">Illegality</div><div class="nbody">Performance has become illegal under applicable law (other than tax law). Either party may terminate the affected transactions. Common in cross-border trades when regulatory changes, sanctions, or capital controls intervene. Force majeure has priority over illegality in 2002 ISDA if both apply.</div></div>
+<div class="nc"><div class="nref">&sect; 5(b)(ii)</div><div class="ntitle">Force Majeure Event</div><div class="nbody">Added in 2002 ISDA following September 11. Covers inability to perform due to circumstances beyond control &mdash; pandemics, wars, market closures. 8-day waiting period before termination right arises. Performance is suspended during the waiting period &mdash; no default accrues.</div></div>
+<div class="nc"><div class="nref">&sect; 5(b)(iii&ndash;iv)</div><div class="ntitle">Tax Event / Tax Event Upon Merger</div><div class="nbody">Withholding tax becomes required that wasn't anticipated at inception (Tax Event), or a merger results in new withholding obligations (TEUM). The Burdened Party may terminate. Party can try to transfer the transaction to avoid the tax instead of terminating.</div></div>
+<div class="nc"><div class="nref">&sect; 5(b)(v)</div><div class="ntitle">Credit Event Upon Merger</div><div class="nbody">Elective. Surviving entity after merger is materially weaker credit. Often replaced by objective rating-trigger tests. "Materially weaker" invites dispute if not defined by reference to a measurable standard. See Schedule Part 1 for election and negotiation points.</div></div>
+</div>
+
+<h3 id="process">The Close-out Process: Step by Step</h3>
+<div class="fs">
+<div class="fstep"><div class="fn">1</div><div class="fc"><div class="ft">Determine Whether an Event of Default Has Occurred</div><div class="fd">Check the specific definition carefully. Has all relevant grace period time elapsed? Are Specified Entities or Credit Support Providers implicated? Does Automatic Early Termination apply? Get local law advice on any insolvency stay questions before proceeding.</div></div></div>
+<div class="fstep"><div class="fn">2</div><div class="fc"><div class="ft">Decide Whether to Exercise the Right to Terminate</div><div class="fd">The non-defaulting party is not obligated to terminate immediately. It may rely on Section 2(a)(iii) conditionality and withhold performance while evaluating. Practical consideration: market volatility means delay has a real cost &mdash; ISDA analysis suggests $1M+ per day in uncollateralized losses on medium-sized portfolios during moderate volatility. Condition End Date provisions may force a decision.</div></div></div>
+<div class="fstep"><div class="fn">3</div><div class="fc"><div class="ft">Prepare and Serve the Close-out Notice</div><div class="fd">Three types of notice required: (i) crystallization notice (specifying the Event of Default), (ii) Early Termination Date designation notice (ETD cannot be more than 20 days after notice; cannot be before notice is effective), and (iii) later statement of calculations. Notice for Sections 5/6 cannot be by email under 2002 ISDA &mdash; must be hand delivery, courier, or fax to the address in the Schedule. Stale address risk is significant.</div></div></div>
+<div class="fstep"><div class="fn">4</div><div class="fc"><div class="ft">Calculate the Close-out Amount</div><div class="fd">As of the ETD (or as soon thereafter as commercially reasonable). The Determining Party (non-defaulting party) values every Terminated Transaction: what would it cost to replace, or what would it receive as compensation for losing, the economic equivalent of each trade? Quotations (firm or indicative) from dealers, internal models, market data all permitted. Conduct standards: good faith + commercially reasonable procedures to produce a commercially reasonable result.</div></div></div>
+<div class="fstep"><div class="fn">5</div><div class="fc"><div class="ft">Add Unpaid Amounts and Interest</div><div class="fd">Add any amounts that were due but unpaid as of the ETD (e.g., collateral return under the CSA, periodic swap payments). Interest accrues at Default Rate (payable by Defaulting Party) or Non-Default Rate (payable by Non-Defaulting Party). Convert all amounts to the Termination Currency at the spot rate on the ETD.</div></div></div>
+<div class="fstep"><div class="fn">6</div><div class="fc"><div class="ft">Apply Set-off If Available</div><div class="fd">Section 6(f) set-off may be applied if available. The Early Termination Amount may be set off against other amounts owed between the parties. Set-off must be enforceable under local insolvency law &mdash; this requires separate legal analysis. Not covered by ISDA netting opinions. Section 11 expenses also added at this stage.</div></div></div>
+<div class="fstep"><div class="fn">7</div><div class="fc"><div class="ft">Serve Statement and Demand Payment</div><div class="fd">Within a reasonable period after the ETD, the Determining Party serves a statement of its calculations with "reasonable detail." One party then owes the other a single net amount. Interest continues to accrue at Default Rate / Non-Default Rate until payment. If not paid, it becomes an ordinary debt subject to normal collection remedies.</div></div></div>
+</div>
+
+<h3 id="coa">Close-out Amount: 2002 vs. 1992 ISDA</h3>
+<div class="cmp">
+<div class="cc"><div class="ch" style="color:var(--sky)">2002 ISDA &mdash; Close-out Amount</div>
+<div class="ci">Replaces the flawed Market Quotation / Loss binary</div>
+<div class="ci">Non-exhaustive: quotations, market data, internal models all permitted</div>
+<div class="ci">Need not rely on quotes if not "readily available" or would produce unreliable result</div>
+<div class="ci">Hedging costs and funding costs may be included (no duplication)</div>
+<div class="ci">Higher conduct standard: good faith + commercially reasonable procedures</div>
+<div class="ci">Can apply different methods to different transactions in the same close-out</div>
+<div class="ci">Lessons from Lehman close-out incorporated into drafting</div>
+</div>
+<div class="cc"><div class="ch" style="color:var(--rust)">1992 ISDA &mdash; Market Quotation / Loss</div>
+<div class="ci">Market Quotation: must get actual quotes from named Reference Market-makers</div>
+<div class="ci">Fails in market stress when dealers won't quote (as in Lehman 2008)</div>
+<div class="ci">Loss: fallback to own books and records &mdash; subjective, no market test required</div>
+<div class="ci">Buy-side preferred MQ (transparent); dealers preferred Loss (flexibility)</div>
+<div class="ci">Often "upgraded" to Close-out Amount via ISDA Protocol</div>
+<div class="ci">Case: Lehman v. Intel (SDNY 2015) &mdash; Loss affords flexibility; no cross-check if no future performance</div>
+<div class="ci">Case: LBIE v. AG Fin. Products (2018) &mdash; departure from standard practice is factor in assessing reasonableness</div>
+</div>
+</div>
+
+<h3 id="notices">Notices &mdash; Where Close-outs Go Wrong</h3>
+<div class="cb r"><div class="cb-l">Critical Notice Requirements</div><p>ISDA close-out failures are often not about the merits of the close-out itself &mdash; they are about notice delivery. Under Section 12(a) of the 2002 ISDA, notices for Sections 5 and 6 (default and termination) <strong>cannot be by email or electronic messaging</strong>. They must be in writing and delivered by hand, courier, or (for non-Sections 5/6 notices only) fax to the address specified in the Schedule. The notice is effective only when delivered to the Schedule address &mdash; even if that address is stale. A two-day delay on a medium-sized portfolio can result in $1M+ in uncollateralized losses during market volatility. ISDA analysis shows this can reach $100M+ per portfolio per day in high-volatility scenarios.</p></div>
+<div class="dg"><div class="dg-t">ISDA Notices Hub &mdash; Launched July 2025</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--rust);margin-bottom:10px">Problems with Current System</div>
+<ul class="cl-list">
+<li>Mail, fax, courier required &mdash; unavailable in crises</li>
+<li>Stale addresses: Lehman sent notices to wrong offices for months</li>
+<li>No timestamp certainty: grace periods disputed</li>
+<li>COVID and Russia/Ukraine: physical delivery impossible</li>
+<li>$1M+ uncollateralized exposure per 2-day delay on medium portfolio</li>
+</ul>
+</div>
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--forest);margin-bottom:10px">ISDA Notices Hub Solution</div>
+<ul class="cl-list">
+<li>Instantaneous digital delivery with legally valid timestamp</li>
+<li>Free to buy-side; hosted on S&amp;P Counterparty Manager (200,000+ users)</li>
+<li>Bulk address update: one entry updates all matched ISDAs</li>
+<li>Escalation tree alerts responsible individuals immediately</li>
+<li>Adopted via free ISDA protocol; opinion coverage in ~70 jurisdictions</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- CH7 PRODUCTS -->
+<div id="ch7" class="section">
+<div class="cl">Chapter 07</div>
+<h2>Product Deep Dives</h2>
+
+<h3 id="ir">Interest Rate Derivatives</h3>
+<p>The largest asset class ($579T notional) because everyone &mdash; every company, every bank, every person with a loan &mdash; has interest rate risk. Governed by the <strong>2021 ISDA Interest Rate Derivatives Definitions</strong> (replaced the 2006 Definitions + 91 supplements, consolidated into digital format on ISDA MyLibrary).</p>
+<table>
+<thead><tr><th>Product</th><th>Structure</th><th>Common Use</th><th>Documentation Note</th></tr></thead>
+<tbody>
+<tr><td><strong>Fixed-for-Floating Swap</strong></td><td>Party A pays fixed rate; Party B pays compounded overnight rate (SOFR/SONIA). Net settlement. No principal exchange.</td><td>Corporate with floating-rate loan wanting fixed-rate certainty</td><td>Most common IR product. Settlement Matrix specifies cash settlement method for early termination.</td></tr>
+<tr><td><strong>OIS (Overnight Index Swap)</strong></td><td>Fixed vs. compounded overnight rate. Four conventions: Observation Shift, Lookback, Lockout, Payment Delay &mdash; each affects when the floating rate is known.</td><td>Central bank rate exposure; cleared market pricing</td><td>Convention choice has economic and operational implications. Specify in Confirmation or rely on 2021 Definitions Matrix defaults.</td></tr>
+<tr><td><strong>Cross-Currency Swap</strong></td><td>Exchange of principal AND interest in two currencies. Initial and final principal exchange. Both legs can be fixed or floating.</td><td>Multinational issuing bonds in one currency but needing another</td><td>Two currencies, two legs, two Definition sets, two payment schedules. Complex to document and novate.</td></tr>
+<tr><td><strong>Interest Rate Cap</strong></td><td>Buyer pays premium upfront; receives payment when floating rate exceeds the Cap Rate. A series of caplets on the floating rate.</td><td>Borrower with floating-rate debt wanting a ceiling on interest costs</td><td>Often facility-linked. Confirmation specifies cap rate, notional amortization, payment dates matching the loan.</td></tr>
+<tr><td><strong>Swaption</strong></td><td>Option to enter into an interest rate swap. European, American, or Bermudan exercise. Buyer pays premium.</td><td>Hedging optionality in loan prepayment, M&amp;A, or callable bond exposure</td><td>Settlement: physical (enter into swap), cleared physical, or cash-settled. Collateralized Cash Price (CCP) is current market standard for EUR/GBP/USD cash-settled swaptions.</td></tr>
+<tr><td><strong>Inflation Swap</strong></td><td>Fixed vs. CPI-linked floating rate. Zero-coupon (single payment at maturity) or year-on-year. Inflation payer pays realized CPI; receives fixed.</td><td>Pension funds matching inflation-linked liabilities</td><td>Governed by 2008 ISDA Inflation Definitions. EU inflation indices rebased 2025&ndash;26 (2015=100 to 2025=100) &mdash; requires rebasing key adjustment for existing trades.</td></tr>
+</tbody>
+</table>
+<div class="cb b"><div class="cb-l">SOFR and the IBOR Transition</div><p>LIBOR &mdash; which underpinned $200T+ in transactions &mdash; was discontinued in 2023 following the 2012 manipulation scandal. Risk-Free Rates (RFRs) are now the standard: SOFR (USD), SONIA (GBP), &euro;STR (EUR), SARON (CHF), TONA (JPY). Unlike LIBOR (forward-looking, known at the start of each period), RFRs are overnight rates known only at the end of the compounding period. The ISDA 2020 IBOR Fallbacks Protocol addressed legacy contracts referencing discontinued LIBOR rates. New conventions (observation shift, lookback, lockout, payment delay) are now specified in every OIS Confirmation.</p></div>
+
+<h3 id="eq">Equity Derivatives</h3>
+<p>Governed by the <strong>2002 ISDA Equity Derivatives Definitions</strong> (Versionable Edition industry go-live October 2026). Master Confirmation Agreements (MCAs) are widely used to streamline documentation &mdash; an MCA sets standing equity-specific terms, leaving only a short Transaction Supplement to be exchanged per trade.</p>
+<div class="pg">
+<div class="pc"><div class="pc-i">&#128260;</div><div class="pc-n">Total Return Swap</div><div class="pc-d">Investor receives equity appreciation + dividends; pays financing rate (SOFR + spread). Dealer hedges by buying the underlying shares (Delta 1 hedge). Synthetic stock exposure without physical purchase.</div><div class="pc-e">Equity Amount = Notional &times; [(Final Price &minus; Initial Price) / Initial Price]. Paid on each Valuation Date.</div></div>
+<div class="pc"><div class="pc-i">&#128222;</div><div class="pc-n">Equity Option</div><div class="pc-d">Right to buy (call) or sell (put) at Strike Price. Buyer pays premium. Cash-settled or physically settled. Strategies: collar (long put + short call), call spread, straddle, strangle &mdash; each has different payoff profile and hedging purpose.</div><div class="pc-e">Cash settlement: Number of Options &times; max[(Settlement Price &minus; Strike), 0] for calls. Physically settled: buyer pays settlement price and receives shares.</div></div>
+<div class="pc"><div class="pc-i">&#128201;</div><div class="pc-n">Variance / Volatility Swap</div><div class="pc-d">Pure volatility exposure. Buyer profits if realized volatility exceeds the variance strike. Payout = Variance Amount &times; (Realized Vol&sup2; &minus; Variance Strike&sup2;). Realized volatility measured daily from percentage price changes over the life of the swap.</div><div class="pc-e">Used by hedge funds to take directional views on volatility; by dealers to hedge vol exposure from structured products.</div></div>
+</div>
+
+<h4>Extraordinary Events in Equity Documentation</h4>
+<table>
+<thead><tr><th>Event Type</th><th>Definition</th><th>Consequence Options (elected in Confirmation)</th></tr></thead>
+<tbody>
+<tr><td>Merger Event</td><td>Consolidation, amalgamation transferring all shares to another entity</td><td>Alternative Obligation / Options Exchange Adjustment / Cancellation and Payment / Calculation Agent Adjustment</td></tr>
+<tr><td>Tender Offer</td><td>Acquisition of 10&ndash;100% of outstanding voting shares</td><td>Same options as Merger (minus Alternative Obligation)</td></tr>
+<tr><td>Nationalization / Insolvency / Delisting</td><td>Government seizure; bankruptcy; exchange delisting without re-listing</td><td>Negotiated Close-out or Cancellation and Payment</td></tr>
+<tr><td>Index Disruption / Modification / Cancellation</td><td>Sponsor fails to publish; material formula change; permanent cancellation</td><td>Calculation Agent Adjustment / Negotiated Close-out / Cancellation and Payment</td></tr>
+<tr><td>Change in Law / Hedging Disruption</td><td>Illegality of holding shares; inability to hedge</td><td>Termination upon 2 business days' notice to the other party</td></tr>
+</tbody>
+</table>
+
+<h3 id="cds">Credit Derivatives</h3>
+<p>Governed by the <strong>2014 ISDA Credit Derivatives Definitions</strong>. CDS allows a party to buy protection against a Reference Entity's default. The protection buyer pays periodic fixed amounts (the "premium leg"); the protection seller pays the contingent payment if a Credit Event occurs (the "protection leg").</p>
+<div class="dg"><div class="dg-t">Credit Default Swap &mdash; How Protection Works</div>
+<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center">
+<div style="padding:16px;border:2px solid var(--forest);background:rgba(30,80,56,.07);text-align:center">
+<div style="font-weight:700;font-size:12px;color:var(--forest)">Protection Buyer</div>
+<div style="font-size:11px;color:rgba(15,14,11,.5);margin-top:4px">Has credit exposure to Reference Entity (e.g., holds their bonds)</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:0 10px;align-items:center">
+<div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--rust);text-align:center">Fixed Rate &#8594;<br>(e.g., 100bps/yr)</div>
+<div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--forest);text-align:center">&#8592; Contingent Payment<br>(if Credit Event)</div>
+</div>
+<div style="padding:16px;border:2px solid var(--rust);background:rgba(168,56,34,.07);text-align:center">
+<div style="font-weight:700;font-size:12px;color:var(--rust)">Protection Seller</div>
+<div style="font-size:11px;color:rgba(15,14,11,.5);margin-top:4px">Takes on credit risk; earns periodic premium</div>
+</div>
+<div style="padding:0 10px;font-size:16px;color:rgba(15,14,11,.2)">&#8594;</div>
+<div style="padding:16px;border:1px solid var(--border);background:var(--paper);text-align:center">
+<div style="font-weight:700;font-size:12px">Reference Entity</div>
+<div style="font-size:11px;color:rgba(15,14,11,.5);margin-top:4px">The company/sovereign whose default is being insured</div>
+</div>
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div style="padding:10px;background:var(--paper);border:1px solid var(--border);font-size:12px"><strong>Credit Events:</strong> Bankruptcy, Failure to Pay, Restructuring, Obligation Acceleration, Repudiation/Moratorium</div>
+<div style="padding:10px;background:var(--paper);border:1px solid var(--border);font-size:12px"><strong>Settlement:</strong> Auction Settlement (standard for liquid names via ISDA DCs), Physical Settlement, or Cash Settlement</div>
+<div style="padding:10px;background:var(--paper);border:1px solid var(--border);font-size:12px"><strong>No Credit Event:</strong> Buyer loses all premiums paid. Seller has earned the premium as compensation for bearing the risk</div>
+</div>
+</div>
+<div class="cb p"><div class="cb-l">Determinations Committees (DCs) &mdash; Critical Infrastructure</div><p>Who decides whether a Credit Event occurred? The ISDA Determinations Committees &mdash; bodies of dealers and buy-side representatives that make binding determinations for all CDS contracts globally. For clearing to work, there must be one answer to "did the issuer default?" that applies to all cleared and uncleared trades. DC reforms underway in 2025&ndash;26: mandatory detailed DC statements, auto-acceptance for highly liquid names, and potentially a fully independent DC Administrator (RFP issued November 2025; decision anticipated April 2026).</p></div>
+
+<h3 id="fx">FX Derivatives</h3>
+<table>
+<thead><tr><th>Product</th><th>Structure</th><th>Settlement</th><th>US Margin Treatment</th></tr></thead>
+<tbody>
+<tr><td><strong>FX Spot</strong></td><td>Exchange of two currencies at today's rate, settling T+2</td><td>Physical delivery</td><td>Not a derivative under US law</td></tr>
+<tr><td><strong>Deliverable FX Forward</strong></td><td>Exchange of currencies at a rate fixed today, settling on a future date</td><td>Physical delivery of both currencies</td><td>Excluded from US VM/IM margin rules; supervisory guidance applies to banks</td></tr>
+<tr><td><strong>Non-Deliverable FX Forward (NDF)</strong></td><td>Cash-settled on the difference between forward rate and settlement rate; used for restricted currencies</td><td>Cash only</td><td>In scope for VM and IM rules</td></tr>
+<tr><td><strong>FX Swap</strong></td><td>Near leg (spot exchange) + far leg (forward exchange) in opposite directions</td><td>Physical delivery on both legs</td><td>Excluded from US margin rules (supervisory guidance applies)</td></tr>
+<tr><td><strong>Cross-Currency Swap</strong></td><td>Periodic fixed/floating payments + initial/final principal exchange in two currencies</td><td>Physical delivery at inception and maturity</td><td>In scope for VM and IM</td></tr>
+<tr><td><strong>Currency Option</strong></td><td>Right to exchange currencies at agreed rate; buyer pays premium upfront</td><td>Physical or cash settled</td><td>In scope; premium seller exemption: seller collecting upfront premium not required to collect VM/IM</td></tr>
+</tbody>
+</table>
+
+<h3 id="digital">Digital Asset Derivatives</h3>
+<p>ISDA published the <strong>Digital Asset Derivatives Definitions</strong> covering non-deliverable forwards and options on Bitcoin (BTC) and Ethereum (ETH). Drafted in machine-readable "if/then" format to facilitate smart contract implementation. A price source matrix with fallbacks addresses the fragmentation of crypto market data sources.</p>
+<div class="cb g"><div class="cb-l">Blockchain Fork &mdash; A New Documentation Challenge</div><p>When a blockchain forks into two successor assets (as with Ethereum/Ethereum Classic), which asset is the "reference asset" for a derivatives contract? The Digital Asset Definitions provide a contractual mechanism: if the fork results in two successor assets both listed for trading, the parties agree on which continues; if they cannot agree, the transaction terminates. This is structurally analogous to how Index Disruption events work in equity derivatives.</p></div>
+</div>
+<!-- CH8 NEGOTIATIONS -->
+<div id="ch8" class="section section-divider">
+<div class="cl">Chapter 08</div>
+<h2 id="playbook">The Negotiation Playbook</h2>
+<p>Every ISDA negotiation involves the same core provisions debated through the same lens: who gets more credit protection, and who pays for it commercially. The following maps the most frequently negotiated provisions, the standard dealer and buy-side positions, and what each side typically argues.</p>
+
+<div class="ng">
+<div class="nc"><div class="nref">High Frequency &middot; Credit Protection</div><div class="ntitle">Cross Default Threshold Amount</div><div class="nbody">Almost always negotiated. Dealer wants low threshold (triggers early warning of distress). Buy-side wants high threshold or no cross-default at all. Key debate: fixed dollar amount vs. percentage of equity/NAV (more responsive to growing/shrinking entities). Administrative error carve-out to avoid triggering on wire transfer failures?</div><div class="ntags"><span class="nt d">Dealer: low fixed amount</span><span class="nt b">Buy-side: % of NAV; carve-out deposits</span></div></div>
+
+<div class="nc"><div class="nref">High Frequency &middot; Events of Default</div><div class="ntitle">Scope of Specified Transaction</div><div class="nbody">Section 5(a)(v) imports defaults under other derivatives. The scope of "Specified Transaction" in Section 14 can be expanded to include prime brokerage, repo, margin lending, or narrowed to direct ISDA relationship only. Dealers want broad scope across the whole relationship; funds want to limit to their direct ISDA trades.</div><div class="ntags"><span class="nt d">Dealer: broad + prime brokerage</span><span class="nt b">Buy-side: as per Section 14 only</span></div></div>
+
+<div class="nc"><div class="nref">High Frequency &middot; ATEs (Funds)</div><div class="ntitle">NAV Decline / NAV Floor</div><div class="nbody">Dealer protection against fund deterioration. NAV Decline: triggers if NAV falls X% vs. prior period (e.g., 25% month-on-month). NAV Floor: absolute minimum NAV. Disputes: exclude subscriptions/redemptions from calculation? Trailing period? Cascade of remedies before termination: assign, demand collateral, then terminate.</div><div class="ntags"><span class="nt d">Dealer: tight triggers, fast remedies</span><span class="nt b">Buy-side: exclude redemptions; longer period</span></div></div>
+
+<div class="nc"><div class="nref">High Frequency &middot; ATEs (Corporates)</div><div class="ntitle">Credit Rating Downgrade</div><div class="nbody">Cascading remedy structure: (i) assignment option, (ii) additional collateral posting, (iii) right to terminate. Key debates: which rating agency (one vs. multiple)? Which rating level floor (e.g., investment grade)? Remediation period before termination? Reciprocal or one-sided only? Interaction with CEUM.</div><div class="ntags"><span class="nt d">Dealer: multi-agency; cascading remedies</span><span class="nt b">Buy-side: single agency; cure period</span></div></div>
+
+<div class="nc"><div class="nref">High Frequency &middot; Conditionality</div><div class="ntitle">Section 2(a)(iii) &mdash; Fish or Cut Bait</div><div class="nbody">Non-defaulting party can withhold payment indefinitely under the base ISDA while a Potential Event of Default exists. The "Condition End Date" or "fish or cut bait" clause in Part 5 imposes a deadline (e.g., 60 days after notice) after which the non-defaulting party must either terminate or resume paying. Subject to increased court scrutiny post-Metavante.</div><div class="ntags"><span class="nt d">Dealer: no time limit</span><span class="nt b">Buy-side: 30&ndash;90 day limit</span><span class="nt x">Increased regulatory attention</span></div></div>
+
+<div class="nc"><div class="nref">Medium Frequency &middot; Collateral</div><div class="ntitle">Eligible Collateral &amp; Haircuts</div><div class="nbody">Paragraph 11/13 negotiation: what assets qualify as collateral, at what Valuation Percentages (lower VP = higher haircut = less credit given). Dealers want cash only or cash + Treasuries. Buy-side wants to post IG bonds, equities, money market funds to minimize opportunity cost. Regulatory floors apply regardless of bilateral agreement.</div><div class="ntags"><span class="nt d">Dealer: cash preferred</span><span class="nt b">Buy-side: IG bonds, MMFs</span><span class="nt x">Reg floors set the minimum haircuts</span></div></div>
+
+<div class="nc"><div class="nref">Medium Frequency &middot; Close-out</div><div class="ntitle">Calculation Agent on Default</div><div class="nbody">The Calculation Agent (usually the dealer) may itself be the Defaulting Party. Parties negotiate: who calculates if the CA defaults? Add a "fallback CA" provision allowing the non-defaulting party to appoint an independent leading dealer as substitute CA. Also: dispute resolution mechanism for non-default disagreements about CA calculations.</div><div class="ntags"><span class="nt x">Always negotiate fallback CA on default</span><span class="nt x">Consider dispute resolution mechanism</span></div></div>
+
+<div class="nc"><div class="nref">Medium Frequency &middot; Governance</div><div class="ntitle">Guarantees &amp; Credit Support Providers</div><div class="nbody">Parent guarantees are common for thinly-capitalized SPVs or subsidiaries. Key negotiation: payment guarantee vs. collection guarantee. Are guarantor's defenses to payment waived? Is the guarantee capped in dollar amount? Which events with respect to the guarantor trigger the ISDA Events of Default or Termination Events?</div><div class="ntags"><span class="nt d">Dealer: payment guarantee; broad triggers</span><span class="nt b">Buy-side: capped; preserve defenses</span></div></div>
+
+<div class="nc"><div class="nref">Medium Frequency &middot; Termination</div><div class="ntitle">Automatic Early Termination</div><div class="nbody">AET is generally not recommended under NY or English law. It is required or advisable in certain civil law jurisdictions (some EU countries, Japan) where a bankruptcy stay could prevent termination after insolvency. Always consult the ISDA netting opinion for the relevant jurisdiction. Consider indemnity for losses incurred during the period between the automatic ETD and the date a party becomes aware of it.</div><div class="ntags"><span class="nt x">Check ISDA netting opinion by jurisdiction</span><span class="nt x">Consider awareness-gap indemnity</span></div></div>
+
+<div class="nc"><div class="nref">Medium Frequency &middot; Structural</div><div class="ntitle">Transfer / Assignment Rights</div><div class="nbody">Section 7 restricts transfer without consent. Parties negotiate broader transfer rights for regulatory capital management, mergers, or ATEs (cascade: assign before terminate). Dealers want the right to transfer to affiliates without consent. Buy-side wants restrictions: who can hold their position, and what credit quality does the transferee need?</div><div class="ntags"><span class="nt d">Dealer: free transfer to affiliates</span><span class="nt b">Buy-side: consent required; rating minimum</span></div></div>
+
+<div class="nc"><div class="nref">Lower Frequency &middot; Operations</div><div class="ntitle">Notice Provisions &amp; Email</div><div class="nbody">Many parties seek to add email as a permitted notice method for convenience, while carving out Sections 5 and 6 notices. Consider: is email permitted for any non-default notice? What is the deemed delivery time for email? Is a send receipt required? Post-Notices Hub: does adherence to the ISDA Notices Hub protocol satisfy the contractual notice requirements?</div><div class="ntags"><span class="nt x">Carve out &sect;5/&sect;6 even if adding email</span><span class="nt x">ISDA Notices Hub launched July 2025</span></div></div>
+
+<div class="nc"><div class="nref">Lower Frequency &middot; Set-off</div><div class="ntitle">Section 6(f) Set-off Expansion</div><div class="nbody">The 2002 ISDA includes bilateral set-off. Dealers sometimes negotiate cross-affiliate set-off (expanding from bilateral to include obligations of affiliates). Buy-side resists cross-affiliate set-off because it allows the dealer to set off unrelated obligations. Check enforceability under local insolvency law in any case.</div><div class="ntags"><span class="nt d">Dealer: cross-affiliate set-off</span><span class="nt b">Buy-side: bilateral only</span><span class="nt x">Insolvency law review required</span></div></div>
+</div>
+
+<h3 id="entities">Entity-Specific Negotiation Issues</h3>
+<table>
+<thead><tr><th>Entity Type</th><th>Specific Issues</th><th>Key Schedule Provisions</th></tr></thead>
+<tbody>
+<tr><td><strong>Hedge Fund</strong></td><td>NAV triggers; redemption risk; fund entity vs. managed account; Cayman/Delaware structure; prime broker relationship</td><td>NAV Decline ATE; Threshold as % of NAV; Specified Transaction scope re: prime brokerage; keyman provision</td></tr>
+<tr><td><strong>Corporate Treasury</strong></td><td>Non-financial end user exemption from clearing; limited derivatives activity; linked to specific loan or bond issuance</td><td>ATE keyed to credit agreement defaults; no cross-default if no significant debt; financial statement delivery</td></tr>
+<tr><td><strong>Insurance Company</strong></td><td>Regulatory capital constraints; eligible counterparty status; ATE on loss of insurance license; state regulation</td><td>Regulatory status ATE; eligible collateral matching investment guidelines</td></tr>
+<tr><td><strong>Pension Fund</strong></td><td>ERISA compliance; fiduciary status; directed trustee issues; US clearing exemption considerations</td><td>ERISA representations in Part 5; ECP representation; Investment Manager representation</td></tr>
+<tr><td><strong>Bank / Financial Institution</strong></td><td>Resolution stay protocol adherence; bail-in risk; multibranch operations; capital treatment of netting sets</td><td>Resolution Stay Protocol incorporation; multibranch elections; specified branch for tax; AET jurisdiction analysis</td></tr>
+<tr><td><strong>Sovereign / MDB</strong></td><td>Sovereign immunity; excluded from US margin rules for most purposes; creditworthiness not typically in question</td><td>No cross-default; immunity waiver in governing law; process agent; no AET</td></tr>
+<tr><td><strong>SPV / Special Purpose Vehicle</strong></td><td>Thinly capitalized; limited recourse; insolvency remoteness requirements</td><td>Parent as Credit Support Provider; limited recourse language in Part 5; narrow Specified Transaction definition; no transfer without consent</td></tr>
+</tbody>
+</table>
+</div>
+<!-- CH9 LEGAL OPINIONS -->
+<div id="ch9" class="section">
+<div class="cl">Chapter 09</div>
+<h2>Legal Opinions: Netting &amp; Collateral</h2>
+<p>ISDA maintains a comprehensive library of legal opinions covering close-out netting and collateral enforceability across 70+ jurisdictions. These opinions are not "nice to have" &mdash; they are legally required for banks and dealers to take regulatory capital credit for netting under Basel rules and to satisfy the "well-founded legal basis" standard under US margin rules.</p>
+
+<h3 id="nopinions">Netting Opinions</h3>
+<div class="cb b"><div class="cb-l">The Legal Standard (US Rules)</div><p>Under US prudential regulator and CFTC margin rules, a "qualifying master netting agreement" requires that the covered swap entity conduct "sufficient legal review to conclude with a <strong>well-founded basis</strong>" that netting is enforceable under the law of the relevant jurisdictions, including upon an insolvency event. Regulators explicitly do not require an unqualified legal opinion: "the capital rules nor this final rule require an unqualified legal opinion; the rules set an outcome-based standard." In practice, relying on a well-reasoned ISDA opinion is the market standard.</p></div>
+
+<div class="ng">
+<div class="nc"><div class="nref">Key Issue 1</div><div class="ntitle">Right to Terminate on Insolvency</div><div class="nbody">In many jurisdictions, an insolvency proceeding imposes an automatic stay on contract termination. The question is: does the stay prevent exercise of the ISDA close-out right? Most major jurisdictions have safe harbor legislation for financial contracts that carves them out from automatic stays &mdash; but coverage varies significantly by jurisdiction, product type, and counterparty type.</div></div>
+<div class="nc"><div class="nref">Key Issue 2</div><div class="ntitle">Netting to a Single Sum</div><div class="nbody">Even if termination is permitted, can the termination values be netted to a single net amount? Or can the trustee/liquidator challenge the netting and insist on individual transaction-by-transaction settlement (cherry-picking)? Most developed financial markets permit netting under their safe harbor provisions for financial contracts.</div></div>
+<div class="nc"><div class="nref">Key Issue 3</div><div class="ntitle">Cherry-Picking by Trustee</div><div class="nbody">Can the trustee/administrator selectively assume or reject individual transactions under the ISDA? Partial assumption would effectively override the Single Agreement concept. Safe harbor legislation in most jurisdictions prevents this &mdash; the trustee must take all or none. But the scope of "protected transactions" varies by jurisdiction.</div></div>
+<div class="nc"><div class="nref">Key Issue 4</div><div class="ntitle">Multibranch Complications</div><div class="nbody">When a bank trades through its home office and foreign branches, insolvency proceedings may occur in multiple jurisdictions. Branch ring-fencing laws can create serious complications. What happens if the home office is insolvent but the branch is not? Can claims be set off across jurisdictions? This requires specific multibranch opinion coverage.</div></div>
+</div>
+
+<h3 id="copinions">Collateral Opinions</h3>
+<p>Separate from netting opinions, collateral opinions address: (i) whether a security interest is validly created and perfected; (ii) what law governs (especially for book-entry securities under the Hague Securities Convention); (iii) whether the collateral taker's remedies are exercisable free of a bankruptcy stay; and (iv) whether pre-insolvency transfers of collateral are subject to avoidance as preferences or fraudulent conveyances.</p>
+<div class="cb g"><div class="cb-l">Collateral Taker Insolvency Opinion (IM-Specific)</div><p>For initial margin &mdash; where collateral is held by an independent custodian, not the secured party &mdash; an additional opinion covers whether the pledgor can reclaim its IM from the segregated custodial account if the <em>secured party</em> becomes insolvent. The key question: does the pledgor have a property right in the segregated collateral that is not part of the secured party's insolvency estate? This is the foundation of the IM segregation requirement's effectiveness as credit protection. Coverage is jurisdiction-by-jurisdiction; confirm opinion coverage for your custodian's jurisdiction.</p></div>
+
+<h4>How to Read ISDA Legal Opinions</h4>
+<ul class="cl-list">
+<li><strong>Check counterparty and product scope:</strong> Is the opinion party you're dealing with a "professional dealer" or "sophisticated end user" as defined? Does the opinion cover your product types (e.g., are equity derivatives in scope)?</li>
+<li><strong>Review the assumptions carefully:</strong> Capacity; no material schedule amendments; arm's-length terms; no intent to hinder creditors. If your facts differ from the assumed fact pattern, the opinion may not apply &mdash; seek a supplemental opinion or separate counsel advice.</li>
+<li><strong>Understand "would" vs. "should":</strong> A well-reasoned opinion has equivalent legal weight regardless of wording. The "Guidelines for Preparing Closing Opinions" (57 Bus. Lawyer 875) clarify this. Do not mechanically elevate one formulation over the other.</li>
+<li><strong>Recognize shades of grey:</strong> Opinions may have graduated confidence levels: clear legislation consistently applied; clear but untested legislation; analogical reasoning from common law; conflicting or erroneous cases. Apply judgment rather than reading the conclusion mechanically.</li>
+<li><strong>Resolution Stay protocols:</strong> Check whether adherence to the ISDA Resolution Stay Protocol (imposing contractual stays mirroring those under resolution authority rules) is required by your counterparty or its regulator.</li>
+<li><strong>Annual renewal:</strong> ISDA netting opinions are updated annually. Always confirm you are relying on the current year's opinion for the relevant jurisdiction before a transaction is closed or a regulatory capital position is taken.</li>
+</ul>
+</div>
+
+<!-- CH10 REFERENCE -->
+<div id="ch10" class="section section-divider">
+<div class="cl">Chapter 10</div>
+<h2 id="glossary">Full Glossary</h2>
+<div class="gl">
+<div class="gt"><div class="gw">AANA</div><div class="gd">Average Aggregate Notional Amount. The metric used to determine whether an entity must exchange initial margin. US: measure June/July/August of prior year. EU: March/April/May.</div></div>
+<div class="gt"><div class="gw">AET</div><div class="gd">Automatic Early Termination. If elected, transactions terminate automatically on certain insolvency events without a designation notice. Required or advisable in some civil law jurisdictions.</div></div>
+<div class="gt"><div class="gw">ATE</div><div class="gd">Additional Termination Event. A bespoke termination trigger specified in the Schedule or Confirmation, supplementing the standard pre-printed list. Can be asymmetric; affects subset of transactions.</div></div>
+<div class="gt"><div class="gw">Calculation Agent</div><div class="gd">The party responsible for calculating amounts due and making determinations under transactions. Usually the dealer in bank-to-client relationships. Always negotiate fallback CA on default.</div></div>
+<div class="gt"><div class="gw">CCP / Central Counterparty</div><div class="gd">The clearing house that becomes counterparty to both sides of a cleared trade. Examples: LCH (largest IR derivatives clearer globally), CME, ICE Clear Credit.</div></div>
+<div class="gt"><div class="gw">CDS</div><div class="gd">Credit Default Swap. Protection buyer pays periodic premiums; protection seller pays contingent amount if a Credit Event occurs with respect to the Reference Entity.</div></div>
+<div class="gt"><div class="gw">CEUM</div><div class="gd">Credit Event Upon Merger. An elective Termination Event triggered when the surviving entity post-merger is a materially weaker credit than the pre-merger party.</div></div>
+<div class="gt"><div class="gw">CFTC</div><div class="gd">Commodity Futures Trading Commission. US regulator for futures, swaps (other than security-based swaps), and their markets.</div></div>
+<div class="gt"><div class="gw">Close-out Amount</div><div class="gd">The 2002 ISDA valuation standard. What it would cost to replace, or the economic equivalent of, the material terms of the Terminated Transactions, using commercially reasonable procedures.</div></div>
+<div class="gt"><div class="gw">Confirmation</div><div class="gd">Document specifying the economic terms of each individual transaction. Sits at the top of the document hierarchy. Incorporates the relevant Definitions booklet by reference.</div></div>
+<div class="gt"><div class="gw">CSA (Credit Support Annex)</div><div class="gd">The collateral agreement attached to the ISDA Master Agreement. Sets out margin posting obligations, eligible collateral, haircuts, and related mechanics.</div></div>
+<div class="gt"><div class="gw">Credit Support Provider</div><div class="gd">A guarantor (typically a parent company) supporting a party's obligations. Defaults by the CSP trigger Events of Default and Termination Events under the ISDA.</div></div>
+<div class="gt"><div class="gw">CSE (Covered Swap Entity)</div><div class="gd">A Swap Dealer or MSP subject to uncleared margin rules of US Prudential Regulators or CFTC.</div></div>
+<div class="gt"><div class="gw">Defaulting Party</div><div class="gd">The party with respect to which an Event of Default has occurred. The other party (Non-Defaulting Party) has the right to terminate and calculate the close-out amount.</div></div>
+<div class="gt"><div class="gw">Determining Party</div><div class="gd">The party that calculates the Close-out Amount after early termination. For an Event of Default, this is the Non-Defaulting Party.</div></div>
+<div class="gt"><div class="gw">EMIR</div><div class="gd">European Market Infrastructure Regulation. The EU's post-crisis regulatory framework for OTC derivatives: clearing, margin, and trade reporting requirements.</div></div>
+<div class="gt"><div class="gw">EMNA (Eligible Master Netting Agreement)</div><div class="gd">A netting agreement meeting the legal standards required for banks to calculate exposure on a net basis for margin and capital purposes under US rules.</div></div>
+<div class="gt"><div class="gw">ETD (Early Termination Date)</div><div class="gd">The date designated (or automatically triggered) on which all terminated transactions cease and the close-out amount calculation commences.</div></div>
+<div class="gt"><div class="gw">Exposure (CSA)</div><div class="gd">Under the CSA, the current mark-to-market value of all Covered Transactions &mdash; what would be payable if all positions were closed out at today's mid-market prices.</div></div>
+<div class="gt"><div class="gw">FCM (Futures Commission Merchant)</div><div class="gd">The clearing member who connects customers to the clearing house (DCO) and guarantees customers' obligations in the cleared market.</div></div>
+<div class="gt"><div class="gw">Financial End User</div><div class="gd">A broad US regulatory category covering most financial institutions. If an FEU has Material Swaps Exposure (&gt;$8B AANA), it must exchange IM with its dealer counterparties.</div></div>
+<div class="gt"><div class="gw">Flawed Asset</div><div class="gd">Informal name for the Section 2(a)(iii) conditionality &mdash; a party's right to withhold payment while the other is in (Potential) Event of Default. Subject to Condition End Date limits when negotiated.</div></div>
+<div class="gt"><div class="gw">IM (Initial Margin)</div><div class="gd">Collateral posted upfront and held by an independent custodian. Covers potential future exposure during close-out. Cannot be netted against the other party's IM. No rehypothecation.</div></div>
+<div class="gt"><div class="gw">MCA (Master Confirmation Agreement)</div><div class="gd">An umbrella equity-specific (or other product-specific) agreement setting standing terms; each trade is documented only by a brief Transaction Supplement.</div></div>
+<div class="gt"><div class="gw">MSE (Material Swaps Exposure)</div><div class="gd">$8 billion+ in AANA of uncleared swaps. A Financial End User with MSE must exchange IM with its Covered Swap Entity counterparties.</div></div>
+<div class="gt"><div class="gw">MTPN (Multiple Transaction Payment Netting)</div><div class="gd">Elective under Section 2(c). Allows netting of payments across multiple transactions on the same date, in the same currency. Avoids "daylight exposure" risk.</div></div>
+<div class="gt"><div class="gw">Notional Amount</div><div class="gd">The reference amount on which payments are calculated. In a $100M interest rate swap, $100M is the notional &mdash; but no $100M changes hands at inception.</div></div>
+<div class="gt"><div class="gw">Rehypothecation</div><div class="gd">The right of the collateral recipient to re-use received collateral. VM can typically be rehypothecated. IM under regulatory rules cannot &mdash; it must be segregated at a third-party custodian.</div></div>
+<div class="gt"><div class="gw">SIMM</div><div class="gd">Standard Initial Margin Model. ISDA's industry-developed model for calculating IM, designed to satisfy technical requirements of regulators worldwide. Alternative is the standardized regulatory grid.</div></div>
+<div class="gt"><div class="gw">Single Agreement</div><div class="gd">The ISDA concept that the Master Agreement, all Schedules, CSAs, and Confirmations constitute one single agreement. Foundational for close-out netting enforceability.</div></div>
+<div class="gt"><div class="gw">SOFR</div><div class="gd">Secured Overnight Financing Rate. Primary US dollar risk-free rate benchmark, replacing LIBOR. Published by the Federal Reserve Bank of New York. Overnight, backward-looking, transaction-based.</div></div>
+<div class="gt"><div class="gw">Specified Entity</div><div class="gd">An affiliate (not a Credit Support Provider) designated in the Schedule whose defaults or insolvency can trigger Events of Default or Termination Events under the ISDA.</div></div>
+<div class="gt"><div class="gw">Threshold Amount</div><div class="gd">The minimum indebtedness that triggers Cross Default. Below the threshold, a default on Specified Indebtedness does not trigger an Event of Default under the ISDA.</div></div>
+<div class="gt"><div class="gw">VM (Variation Margin)</div><div class="gd">Daily cash collateral reflecting changes in mark-to-market value. If your trade moves against you, you pay VM. Zero threshold under regulatory rules &mdash; every dollar of exposure must be collateralized.</div></div>
+<div class="gt"><div class="gw">Walkaway Clause</div><div class="gd">A provision allowing the non-defaulting party to keep any net close-out amount owed to the defaulting party without paying it. Prohibited in qualifying netting agreements &mdash; disqualifies from netting recognition under Basel/margin rules.</div></div>
+</div>
+
+<h3 id="regtimeline">Regulatory Timeline</h3>
+<div class="tl">
+<div class="ti a"><div class="td"></div><div class="tyr">2008</div><div class="tt">Lehman Brothers collapse reveals systemic risk in OTC derivatives. AIG bailout ($182B) highlights CDS exposure concentration. G20 commits to reform at Washington summit. Dodd-Frank process begins.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2009</div><div class="tt">G20 Pittsburgh Summit: standardized OTC derivatives must be cleared through CCPs, traded on regulated platforms, and reported to trade repositories. Stricter capital for uncleared trades mandated.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2010</div><div class="tt">Dodd-Frank Wall Street Reform Act signed (US). Creates SD/MSP registration; mandatory clearing and SEF trading; swap data reporting. EMIR process begins in EU.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2012</div><div class="tt">EMIR enacted in EU. LIBOR manipulation scandal breaks &mdash; Barclays settles with CFTC/DOJ for $450M. Global benchmark reform process triggered.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2015&ndash;2016</div><div class="tt">US Prudential Regulators (Oct 2015) and CFTC (Dec 2015) finalize uncleared margin rules. Phase 1 IM compliance begins September 2016. EU adopts margin rules October 2016. BCBS/IOSCO Final Framework published.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2018&ndash;2021</div><div class="tt">Uncleared margin rules phase in for progressively smaller entities. 2021 ISDA Interest Rate Definitions published (June) &mdash; replaces 2006 Definitions + 91 supplements. Phase 5 IM compliance (September 2021) brings thousands of buy-side entities into scope.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2022&ndash;2023</div><div class="tt">LIBOR discontinued (most tenors June 2023). SOFR becomes primary USD benchmark. ISDA 2020 IBOR Fallbacks Protocol converts legacy LIBOR contracts. 2022 ISDA SFT Definitions allow cross-product netting of derivatives and repo.</div></div>
+<div class="ti a"><div class="td"></div><div class="tyr">2024&ndash;2026</div><div class="tt">Phase 6 IM compliance continues. ISDA Notices Hub launched July 2025. 2002 Equity Derivatives Definitions (Versionable Edition) go-live October 2026. EU inflation indices rebased to 2025=100. Digital Asset Derivatives Definitions published. CDS Determinations Committee reform ongoing &mdash; new DC Administrator selection anticipated April 2026.</div></div>
+</div>
+</div>
+
+<footer>
+<div style="margin-bottom:6px"><strong>Derivatives &amp; ISDA Documentation &mdash; A Practitioner's Guide</strong></div>
+<div>Based on the ISDA Masterclass: Derivatives Documentation &middot; March 24&ndash;26, 2026, New York</div>
+<div style="margin-top:8px;opacity:.6">Prepared for educational and training purposes. Not legal or financial advice. Always seek jurisdiction-specific counsel for individual transactions.</div>
+<div style="margin-top:3px;opacity:.6">ISDA&reg; is a registered trademark of the International Swaps and Derivatives Association, Inc.</div>
+</footer>
+</div>
+</body>
+</html>
